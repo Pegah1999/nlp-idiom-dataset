@@ -1,0 +1,829 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>NLP</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3f0d1525-32c7-80f6-9a27-cbb754fc5cf4" class="page sans"><header><h1 class="page-title" dir="auto">NLP</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="3f0d1525-32c7-8012-afd2-d23a449750c2" class="" dir="auto">General Idea:</p><p id="3f0d1525-32c7-80e8-82be-e3279c3996f5" class="" dir="auto">Make a chat bot that if you give it an expression or idiom in Persian, Hindi, or English </p><p id="3f0d1525-32c7-8081-82f8-d91a603f0a55" class="" dir="auto">(for now these languages we can add others like German, French, Portuguese and Korean to it later) </p><p id="3f0d1525-32c7-8076-be34-f8e531fbf176" class="" dir="auto">It gives the most similar expression in the other language and it also give the translation of it that make sense in the other language.</p><p id="3f0d1525-32c7-806a-a089-c5c767437cd0" class="" dir="auto">
+</p><p id="3f0d1525-32c7-805e-87e9-e2e04aad0377" class="" dir="auto">
+</p><p id="3f0d1525-32c7-80b5-bbef-e096aa50b4f2" class="" dir="auto">Idiom Detection &amp; Intent Recognition:</p><p id="3f0d1525-32c7-808c-b6e7-d17d763fc357" class="" dir="auto">If I add some idiom or expression in Persian to the chatbot, then it should give my friend the similar expression/idiom they use in Hindi or English</p><p id="3f0d1525-32c7-800b-86b5-f2799b176d04" class="" dir="auto">============================================</p><p id="3f0d1525-32c7-8087-a4f3-f14c20861ec0" class="" dir="auto">Output Structure:</p><p id="3f0d1525-32c7-8039-b9d3-eeb0bbc0cdbc" class="" dir="auto">great idea to have all three: &quot;Literal Translation&quot;, &quot;Actual Figurative Meaning&quot;, and &quot;Closest Cultural Equivalent&quot;</p><p id="3f0d1525-32c7-80ab-b51c-c7ce8c66f6e2" class="" dir="auto">============================================</p><p id="3f0d1525-32c7-80d4-9821-f99c8bf71165" class="" dir="auto">Handling Partial Matches:</p><p id="3f0d1525-32c7-801c-98ca-fca52643eb48" class="" dir="auto">For this part we can maybe add that in which situation the explression or idiom is used and if it&#x27;s positive or negative and also give an example situation (like a very simple conversation or story)</p><p id="3f0d1525-32c7-80b8-b7f2-de40c89bb24a" class="" dir="auto">
+</p><p id="3f0d1525-32c7-8088-a793-cf49a54e8ae3" class="" dir="auto">
+</p><h3 id="3f0d1525-32c7-8011-92ed-caae9564d9ea" class="" dir="auto">1. Intent &amp; Idiom Detection</h3><p id="3f0d1525-32c7-801d-a458-ceb0a07e7982" class="" dir="auto">For your pipeline, determining whether the user input contains an idiom is crucial.</p><ul id="3f0d1525-32c7-8083-95a0-ffa606ee9b35" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>How to implement it:</strong> You can train or prompt a classification layer that checks the input against a database of known expressions or uses semantic pattern matching.</li></ul><ul id="3f0d1525-32c7-8022-8cac-e203483355fa" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Fallback mechanism:</strong> If the system detects plain/literal text (e.g., <em>&quot;What time is it?&quot;</em>), it should gracefully fall back to standard translation rather than forcing an idiomatic match.</li></ul><h3 id="3f0d1525-32c7-801a-83ce-d59c03487e22" class="" dir="auto">2. Standardized Output Structure</h3><p id="3f0d1525-32c7-802a-9c5b-df996be1f843" class="" dir="auto">Having a fixed output template keeps the chatbot clear and user-friendly. Your layout could look like this:</p><table id="3f0d1525-32c7-805c-ab51-ca362bb53226" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3f0d1525-32c7-801b-86a7-c2a9a655afbd" dir="ltr"><th id="aIUA" class="simple-table-header-color simple-table-header"><strong>Field</strong></th><th id="YAxE" class="simple-table-header-color simple-table-header" style="width:446.015625px"><strong>Example (Persian Input: &quot;دستت درد نکنه&quot;)</strong></th></tr></thead><tbody><tr id="3f0d1525-32c7-8068-89e6-d1310d61cfa8" dir="ltr"><td id="aIUA" class=""><strong>Detected Source Idiom</strong></td><td id="YAxE" class="" style="width:446.015625px">دستت درد نکنه (<em>Dastat dard nakone</em>)</td></tr><tr id="3f0d1525-32c7-80d7-afa6-d829f95ae930" dir="ltr"><td id="aIUA" class=""><strong>Literal Translation</strong></td><td id="YAxE" class="" style="width:446.015625px">&quot;May your hand not hurt.&quot;</td></tr><tr id="3f0d1525-32c7-809d-bb75-f47fe3c6d68a" dir="ltr"><td id="aIUA" class=""><strong>Actual Figurative Meaning</strong></td><td id="YAxE" class="" style="width:446.015625px">Expressing gratitude or showing appreciation for a favor/service.</td></tr><tr id="3f0d1525-32c7-805e-82f9-de3449ab2033" dir="ltr"><td id="aIUA" class=""><strong>Closest Equivalent (English)</strong></td><td id="YAxE" class="" style="width:446.015625px">&quot;Thank you so much!&quot; / &quot;I appreciate it.&quot;</td></tr><tr id="3f0d1525-32c7-8005-a458-d51986826169" dir="ltr"><td id="aIUA" class=""><strong>Closest Equivalent (Hindi)</strong></td><td id="YAxE" class="" style="width:446.015625px">&quot;बहुत-बहुत धन्यवाद&quot; (<em>Bahut-bahut dhanyavād</em>)</td></tr></tbody></table><h3 id="3f0d1525-32c7-804f-9340-fc13af68c520" class="" dir="auto">3. Handling Partial Matches &amp; Nuance</h3><p id="3f0d1525-32c7-80bd-84ee-e44fb1a7cb93" class="" dir="auto">Adding usage context, sentiment, and short examples directly solves the biggest problem in translation: <strong>pragmatics</strong> (how language is used in real life).</p><ul id="3f0d1525-32c7-805a-bb34-cb58d448e390" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Tone &amp; Sentiment Tagging:</strong> Labeling an idiom as <code>Positive</code>, <code>Negative</code>, <code>Sarcastic</code>, or <code>Formal/Informal</code> prevents embarrassing misuses (e.g., using a sarcastic expression to thank a boss).</li></ul><ul id="3f0d1525-32c7-80b8-888c-f2718784ba6e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Situational Context:</strong> Explaining <em>when</em> to say it (e.g., <em>&quot;Used after someone hands you a tea or finishes a small task for you&quot;</em>).</li></ul><ul id="3f0d1525-32c7-8003-996b-fa7a33054951" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Mini-Conversations (Examples):</strong> A 2-line exchange grounds the expression in reality:<blockquote id="3f0d1525-32c7-8001-8375-d4bfda7bfe23" class="" dir="auto"><strong>A:</strong> <em>I brought you the notes from yesterday&#x27;s NLP lecture.</em><p id="3f0d1525-32c7-8094-b605-fd0584a3a95c" class="" dir="auto"><strong>B:</strong> <em>دستت درد نکنه! (Dastat dard nakone!) That&#x27;s super helpful.</em></p></blockquote></li></ul><p id="3f0d1525-32c7-807f-9a01-fb4284f316de" class="" dir="auto">
+</p><h3 id="3f0d1525-32c7-801e-85be-c291074c6378" class="" dir="auto">Recommended Data Schema for Your Project</h3><p id="3f0d1525-32c7-8021-a976-d71d871b4dd4" class="" dir="auto">To keep your dataset clean and easy to query (whether in JSON, SQLite, or a pandas DataFrame), you can structure each idiom entry like this:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js" integrity="sha512-QXFMVAusM85vUYDaNgcYeU3rzSlc+bTV4JvkfJhjxSHlQEo+ig53BtnGkvFTiNJh8D+wv6uWAQ2vJaVmxe8d3w==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="3f0d1525-32c7-8044-be66-d36e908bfef4" class="code code-wrap" data-notion-code-syntax="json"><code class="language-json" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;idiom_id&quot;: &quot;persian_001&quot;,
+  &quot;language&quot;: &quot;persian&quot;,
+  &quot;text_original&quot;: &quot;دستت درد نکنه&quot;,
+  &quot;transliteration&quot;: &quot;Dastat dard nakone&quot;,
+  &quot;literal_translation_en&quot;: &quot;May your hand not hurt&quot;,
+  &quot;figurative_meaning_en&quot;: &quot;Thank you for your help or kindness&quot;,
+  &quot;sentiment&quot;: &quot;positive&quot;,
+  &quot;formality&quot;: &quot;informal / conversational&quot;,
+  &quot;context_of_use&quot;: &quot;Used to express appreciation immediately after someone does a favor.&quot;,
+  &quot;equivalents&quot;: {
+    &quot;english&quot;: {
+      &quot;idiom&quot;: &quot;Thanks a bunch! / I appreciate it&quot;,
+      &quot;match_type&quot;: &quot;cultural_equivalent&quot;
+    },
+    &quot;hindi&quot;: {
+      &quot;idiom&quot;: &quot;बहुत धन्यवाद (Bahut dhanyavād)&quot;,
+      &quot;match_type&quot;: &quot;functional_equivalent&quot;
+    }
+  },
+  &quot;sample_dialogue&quot;: {
+    &quot;speaker_A&quot;: &quot;من لغات فارسی را برای پروژه آماده کردم.&quot;,
+    &quot;speaker_B&quot;: &quot;دستت درد نکنه! واقعاً کمک بزرگی بود.&quot;
+  }
+}</code></pre><p id="3f0d1525-32c7-8027-9b6d-fc74b63c99ee" class="" dir="auto">
+</p><p id="3f0d1525-32c7-8022-882a-e5c043ceac9c" class="" dir="auto">============================================</p><p id="3f0d1525-32c7-80d5-845a-fcb163eb3092" class="" dir="auto">
+</p><p id="3f0d1525-32c7-80fa-8c28-c7e9131dfb9e" class="" dir="auto"><strong>You will definitely need a dataset (or dictionary) of expressions to start your project.</strong></p><p id="3f0d1525-32c7-8047-987a-eb5afa59554a" class="" dir="auto">Here is why: standard Machine Learning and NLP models do not &quot;know&quot; that an idiom is non-literal on their own. Without a structured set of idioms, their meanings, and cross-lingual equivalents, a language model will almost always translate idioms literally (e.g., turning <em>&quot;دستت درد نکنه&quot;</em> into <em>&quot;May your hand not hurt&quot;</em> instead of <em>&quot;Thank you&quot;</em>).</p><p id="3f0d1525-32c7-8054-b139-ef2141f7e868" class="" dir="auto">Here is a clear breakdown of how NLP actually powers this chatbot under the hood, followed by what you need to kick off your project.</p><h3 id="3f0d1525-32c7-807a-8de4-ed70c25bcaee" class="" dir="auto">How NLP Makes This Chatbot Work</h3><p id="3f0d1525-32c7-80a9-8624-c4e4825fb113" class="" dir="auto">Think of NLP in your project as a <strong>3-step pipeline</strong>:</p><p id="3f0d1525-32c7-8026-9740-ecd3bec00fa0" class="" dir="auto"><code>[ User Input ] -&gt; 1. Idiom Detection -&gt; 2. Semantic Matching -&gt; 3. Output Generation<br/></code></p><ol type="1" id="3f0d1525-32c7-8057-b5fe-d47e22c1550a" class="numbered-list" start="1" dir="auto"><li><strong>Step 1: Idiom &amp; Intent Detection (Text Classification / Tokenization)</strong><ul id="3f0d1525-32c7-809a-b0ad-e9b79727bb98" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>What happens:</strong> When a user types a phrase, NLP algorithms break down the text (tokenization) and evaluate whether the phrase contains a known idiom or regular prose.</li></ul><ul id="3f0d1525-32c7-80d4-b963-e98d1f40d52c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>How it works:</strong> It checks your dataset or uses a classifier model (like BERT or lightweight regex/keyword matching) to decide: <em>&quot;Is this an idiom?&quot;</em></li></ul></li></ol><ol type="1" id="3f0d1525-32c7-80d7-baa9-e4b2ee1e1573" class="numbered-list" start="2" dir="auto"><li><strong>Step 2: Cross-Lingual Semantic Matching (Vector Embeddings)</strong><ul id="3f0d1525-32c7-8060-9404-ef5b600712ac" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>What happens:</strong> Idioms don&#x27;t match word-for-word across languages, but their <em>meanings</em> do. NLP converts the <em>meanings</em> into numerical representations called <strong>embeddings</strong>.</li></ul><ul id="3f0d1525-32c7-8011-9e45-efb524c3e197" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>How it works:</strong> A multilingual NLP model (like <code>sentence-transformers</code> or <code>LaBSE</code>) maps the Persian figurative meaning into a mathematical space. Then, it finds the Hindi or English idiom that lives closest in that exact same mathematical space (using <strong>cosine similarity</strong>).</li></ul></li></ol><ol type="1" id="3f0d1525-32c7-80fc-9015-f96514b24c15" class="numbered-list" start="3" dir="auto"><li><strong>Step 3: Response Assembly (Pragmatics &amp; NLG)</strong><ul id="3f0d1525-32c7-80ba-b734-efa51f0c8574" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>What happens:</strong> The NLP pipeline retrieves the closest match and formats the response (Literal Translation, Figurative Meaning, Cultural Equivalent, Sentiment, and Mini-Dialogue).</li></ul></li></ol><p id="3f0d1525-32c7-80e5-b1d8-fed3f41e0f60" class="" dir="auto">
+</p><p id="3f0d1525-32c7-8090-95ef-c205feeb309e" class="" dir="auto">================================================</p><h3 id="3f0d1525-32c7-800b-abf5-db4a2817260b" class="" dir="auto">What You Need to Start Your Project</h3><p id="3f0d1525-32c7-808f-a4f9-d8bb7de70954" class="" dir="auto">Starting a project like this can feel overwhelming, but you only need <strong>4 main components</strong> to build your initial working prototype (a &quot;Minimum Viable Product&quot; or MVP):</p><h4 id="3f0d1525-32c7-80a8-8a32-ed84c2b50124" class="" dir="auto">1. A Starter Dataset (30–50 Idioms total)</h4><p id="3f0d1525-32c7-805d-98f6-c8c214522c35" class="" dir="auto">You don&#x27;t need thousands of entries to start. Create a single <code>data/idioms.json</code> file with ~10–15 common expressions for each language (Persian, Hindi, English).</p><ul id="3f0d1525-32c7-80e6-85b7-c050d168a677" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Each entry should include:<ul id="3f0d1525-32c7-80ce-bcb7-c8079e6c63ac" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Original idiom text</li></ul><ul id="3f0d1525-32c7-80d6-9a4c-cb5513ebd71c" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Transliteration (romanized spelling)</li></ul><ul id="3f0d1525-32c7-80c4-8552-e675c7b01cb2" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Literal translation</li></ul><ul id="3f0d1525-32c7-8013-940f-c88dce88dfb2" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Figurative meaning</li></ul><ul id="3f0d1525-32c7-8031-be2d-dd02e43bc9a9" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Sentiment (<code>positive</code>, <code>negative</code>, <code>neutral</code>)</li></ul><ul id="3f0d1525-32c7-8048-847d-d31c8aefe2e4" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Matched equivalent ID in other languages</li></ul><ul id="3f0d1525-32c7-80ab-bdc6-c5d4514be9a5" class="bulleted-list" dir="auto"><li style="list-style-type:circle">Example dialogue</li></ul></li></ul><h4 id="3f0d1525-32c7-80da-b8e0-f17a9ab5c393" class="" dir="auto">2. The Tech Stack (Python Environment)</h4><p id="3f0d1525-32c7-80fc-8acf-c6368cdf5360" class="" dir="auto">Since this is an NLP class, Python is standard. You will likely use:</p><ul id="3f0d1525-32c7-8052-a1c9-fc481c777860" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code><strong>pandas</strong></code>: To load and query your dataset easily.</li></ul><ul id="3f0d1525-32c7-8026-a73c-cd44985fb9a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code><strong>sentence-transformers</strong></code> or <code><strong>huggingface</strong></code>: For generating multilingual text embeddings and computing similarity.</li></ul><ul id="3f0d1525-32c7-80b3-9679-e0f1c5dac94d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code><strong>NLTK</strong></code><strong> / </strong><code><strong>spaCy</strong></code>: For basic text cleaning, lemmatization, or tokenization.</li></ul><ul id="3f0d1525-32c7-8022-bf38-e459b85b75e5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code><strong>streamlit</strong></code> or <code><strong>Gradio</strong></code>: A quick, 10-line Python interface to turn your script into an interactive web/chat demo for class presentations.</li></ul><h4 id="3f0d1525-32c7-808a-a3e8-ff3fb87bd22e" class="" dir="auto">3. A Matching Mechanism Strategy</h4><p id="3f0d1525-32c7-8041-bf37-c0428dc58b08" class="" dir="auto">Decide which of the two common NLP routes you want to use:</p><ul id="3f0d1525-32c7-80ff-9788-ecc37056438c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Option A (Rule-Based + Embedding Search - Recommended for NLP class):</strong> Use your dataset directly. Search for exact matches or use semantic similarity across your stored JSON database. This gives you total control over translation accuracy.</li></ul><ul id="3f0d1525-32c7-80eb-9801-d94a95da161e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Option B (LLM Prompting + Vector Database):</strong> Use an API (like OpenAI, Claude, or Hugging Face open-weight LLMs) instructed with System Prompts to extract idioms and generate structured outputs using your dataset as reference context (RAG - Retrieval Augmented Generation).</li></ul><p id="3f0d1525-32c7-8001-8bfd-d1f83c407070" class="" dir="auto">==============================================</p><h4 id="3f0d1525-32c7-8026-94c2-ef35c366b52d" class="" dir="auto">Project Roadmap</h4><ol type="1" id="3f0d1525-32c7-8017-96f7-e1922ed952b4" class="numbered-list" start="1" dir="auto"><li><strong>Week 1:</strong> Build the initial dataset (15 idioms across Persian, Hindi, and English → <strong>they should be synonyms or cultural equivalents across the three languages</strong>).</li></ol><ol type="1" id="3f0d1525-32c7-80e1-baed-d43a0e977fd7" class="numbered-list" start="2" dir="auto"><li><strong>Week 2:</strong> Write the core NLP lookup script (exact match + vector similarity search).</li></ol><ol type="1" id="3f0d1525-32c7-8099-9375-cca03c7f46f3" class="numbered-list" start="3" dir="auto"><li><strong>Week 3:</strong> Build the chatbot logic (handling fallback for normal text).</li></ol><ol type="1" id="3f0d1525-32c7-8050-bf8a-d2f27fb606e3" class="numbered-list" start="4" dir="auto"><li><strong>Week 4:</strong> Create a simple Streamlit UI and test with real friends!</li></ol></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
