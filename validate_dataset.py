@@ -34,9 +34,22 @@ COLUMNS = (
     "Sentiment",
     "concept_id",
     "context_of_use",
+    "Hindi meaning",
+    "English meaning",
+    "Persian meaning",
 )
 IDIOM_COLUMNS = ("Hindi", "English", "Persian")
 COLUMN_LANG = {"Hindi": "hindi", "English": "english", "Persian": "persian"}
+MEANING_COLUMNS = (
+    ("Hindi meaning", "hindi"),
+    ("English meaning", "english"),
+    ("Persian meaning", "persian"),
+)
+MEANING_JSON_KEYS = (
+    ("Hindi meaning", "figurative_meaning_hi"),
+    ("English meaning", "figurative_meaning_en"),
+    ("Persian meaning", "figurative_meaning_fa"),
+)
 SENTIMENTS = {"positive", "negative", "neutral"}
 JUNK_VALUES = {"nbsp", "?", "n/a", "na", "skip", "none", "null"}
 CONCEPT_RE = re.compile(r"^concept_\d{3}$")
@@ -55,6 +68,9 @@ JSON_REQUIRED = (
     "literal_translation_en",
     "sentiment",
     "context_of_use",
+    "figurative_meaning_hi",
+    "figurative_meaning_en",
+    "figurative_meaning_fa",
     "equivalents",
 )
 LANGS = ("hindi", "english", "persian")
@@ -159,6 +175,15 @@ def check_xlsx(path: Path, report: Report) -> dict[str, dict] | None:
             if SEPARATORS.search(raw) and any(not part for part in parts):
                 report.error(name, f"{label}: empty idiom between | or / in {col}")
             lang = COLUMN_LANG[col]
+            if not SCRIPT_RE[lang].search(raw):
+                report.error(name, f"{label}: {col} has no {SCRIPT_NAME[lang]} text")
+
+        for col, lang in MEANING_COLUMNS:
+            raw = row[col]
+            if not raw.strip():
+                continue
+            if SEPARATORS.search(raw):
+                report.error(name, f"{label}: {col} must be one short phrase, no | or /")
             if not SCRIPT_RE[lang].search(raw):
                 report.error(name, f"{label}: {col} has no {SCRIPT_NAME[lang]} text")
 
@@ -307,6 +332,9 @@ def check_json(path: Path, xlsx: dict[str, dict] | None, report: Report) -> None
                     report.error(name, f"{concept}: JSON literal translation does not match Excel row {info['excel_row']}")
                 if str(entry.get("context_of_use") or "").strip() != row["context_of_use"].strip():
                     report.error(name, f"{concept}: JSON context_of_use does not match Excel row {info['excel_row']}")
+                for col, key in MEANING_JSON_KEYS:
+                    if str(entry.get(key) or "").strip() != row[col].strip():
+                        report.error(name, f"{concept}: JSON {key} does not match Excel {col} in row {info['excel_row']}")
 
     print(f"{name}: {len(entries)} entries checked")
 
