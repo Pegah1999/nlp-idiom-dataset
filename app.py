@@ -15,8 +15,41 @@ from pathlib import Path
 import openpyxl
 import streamlit as st
 
-DATA_FILE = Path(__file__).resolve().parent / "Dataset_v9.xlsx"
-SEMANTIC_MODEL = "intfloat/multilingual-e5-small"
+HERE = Path(__file__).resolve().parent
+DATA_FILE = HERE / "Dataset_v9.xlsx"
+FINETUNED_DIR = Path("/content/drive/MyDrive/idiom_finetune")
+
+# The three models of the project. "passage_prefix" is added to each stored
+# idiom, "query_prefix" is added to the idiom the user types. Both prefixes
+# match the notebook that trained the model.
+# "folders": where to find the fine-tuned files. The first folder that exists
+# is used. An empty tuple means: download the model from Hugging Face.
+MODELS = {
+    "e5-small (no fine-tuning)": {
+        "name": "intfloat/multilingual-e5-small",
+        "query_prefix": "query: ",
+        "passage_prefix": "passage: ",
+        "folders": (),
+    },
+    "e5-base (fine-tuned)": {
+        "name": "intfloat/multilingual-e5-base",
+        "query_prefix": "query: ",
+        "passage_prefix": "query: ",
+        "folders": (
+            HERE / "models" / "multilingual-e5-base-finetuned",
+            FINETUNED_DIR / "multilingual-e5-base-finetuned",
+        ),
+    },
+    "LaBSE (fine-tuned)": {
+        "name": "sentence-transformers/LaBSE",
+        "query_prefix": "",
+        "passage_prefix": "",
+        "folders": (
+            HERE / "models" / "LaBSE-finetuned",
+            FINETUNED_DIR / "LaBSE-finetuned",
+        ),
+    },
+}
 LANGS = ("Hindi", "English", "Persian")
 FIELD = {"Hindi": "hindi", "English": "english", "Persian": "persian"}
 SENTIMENT_BADGE = {
@@ -140,24 +173,45 @@ def build_search_entries(rows: list[dict]) -> list[dict]:
     return entries
 
 
-@st.cache_resource(show_spinner=False)
-def load_semantic_index(path: str, mtime: float) -> dict | None:
-    """Load the multilingual model and make a vector for each entry once."""
+def model_source(model_key: str) -> str | None:
+    """Return the folder or Hub name to load, or None if the files are missing."""
+    spec = MODELS[model_key]
+    if not spec["folders"]:
+        return spec["name"]  # download from Hugging Face
+    for folder in spec["folders"]:
+        if folder.exists():
+            return str(folder)
+    return None
+
+
+@st.cache_resource(show_spinner=False, max_entries=1)
+def load_semantic_index(path: str, mtime: float, model_key: str) -> dict | None:
+    """Load the chosen model and make a vector for each entry once."""
     try:
         import numpy as np
         from sentence_transformers import SentenceTransformer
     except Exception:
         return None
+    source = model_source(model_key)
+    if source is None:
+        return None
+    spec = MODELS[model_key]
     rows = load_rows(path, mtime)
     entries = build_search_entries(rows)
-    model = SentenceTransformer(SEMANTIC_MODEL)
+    model = SentenceTransformer(source)
     embeddings = model.encode(
-        ["passage: " + e["text"] for e in entries],
+        [spec["passage_prefix"] + e["text"] for e in entries],
         batch_size=64,
         show_progress_bar=False,
         normalize_embeddings=True,
     )
-    return {"model": model, "entries": entries, "embeddings": np.asarray(embeddings)}
+    return {
+        "model": model,
+        "model_key": model_key,
+        "query_prefix": spec["query_prefix"],
+        "entries": entries,
+        "embeddings": np.asarray(embeddings),
+    }
 
 
 def meaning_search(query: str, semantic: dict | None, limit: int = 5) -> list[dict]:
@@ -166,7 +220,7 @@ def meaning_search(query: str, semantic: dict | None, limit: int = 5) -> list[di
         return []
     import numpy as np
 
-    q = semantic["model"].encode(["query: " + query], normalize_embeddings=True)[0]
+    q = semantic["model"].encode([semantic["query_prefix"] + query], normalize_embeddings=True)[0]
     scores = semantic["embeddings"] @ np.asarray(q)  # vectors are normalized, so dot = cosine
     order = np.argsort(-scores)
     hits = []
@@ -311,19 +365,6 @@ def main() -> None:
     rows = load_rows(str(DATA_FILE), DATA_FILE.stat().st_mtime)
     index = build_index(rows)
 
-    with st.spinner("Loading the meaning model and vectors..."):
-        semantic = load_semantic_index(str(DATA_FILE), DATA_FILE.stat().st_mtime)
-
-    with st.sidebar:
-        st.header("Dataset")
-        st.write(f"**{len(rows)}** rows loaded from `{DATA_FILE.name}`.")
-        st.write(f"Hindi: {sum(1 for r in rows if r['hindi'])} · English: {sum(1 for r in rows if r['english'])} · Persian: {sum(1 for r in rows if r['persian'])}")
-        st.caption("The quiz uses only rows that have both languages.")
-        if semantic is None:
-            st.caption("Meaning search is off. Install `sentence-transformers` to turn it on.")
-        else:
-            st.caption(f"Meaning search is on: `{SEMANTIC_MODEL}`.")
-
     st.title("🌉 Idiom Bridge")
     st.caption("Type an idiom in Hindi, English or Persian and get the match in the other languages. Or play the quiz.")
 
@@ -331,6 +372,25 @@ def main() -> None:
 
     # ---------------- Lookup ----------------
     with lookup_tab:
+        model_key = st.selectbox(
+            "Model for meaning search",
+            list(MODELS),
+            format_func=lambda k: k if model_source(k) else f"{k}: files not found",
+            key="model_choice",
+        )
+        with st.spinner("Loading the meaning model and vectors..."):
+            semantic = load_semantic_index(str(DATA_FILE), DATA_FILE.stat().st_mtime, model_key)
+
+        if semantic is None:
+            if model_source(model_key) is None:
+                st.warning(
+                    f"Model files not found for {model_key}. Put the folder in "
+                    f"`{MODELS[model_key]['folders'][0]}` or in `{FINETUNED_DIR}`. "
+                    "Meaning search is off. Exact text match still works."
+                )
+            else:
+                st.caption("Meaning search is off. Install `sentence-transformers` to turn it on.")
+
         c1, c2 = st.columns([4, 1])
         with c1:
             query = st.text_input(
@@ -467,6 +527,16 @@ def main() -> None:
                         st.session_state.total = 0
                         st.session_state.streak = 0
                         st.rerun()
+
+    with st.sidebar:
+        st.header("Dataset")
+        st.write(f"**{len(rows)}** rows loaded from `{DATA_FILE.name}`.")
+        st.write(f"Hindi: {sum(1 for r in rows if r['hindi'])} · English: {sum(1 for r in rows if r['english'])} · Persian: {sum(1 for r in rows if r['persian'])}")
+        st.caption("The quiz uses only rows that have both languages.")
+        if semantic is None:
+            st.caption("Meaning search is off.")
+        else:
+            st.caption(f"Meaning search is on: `{MODELS[model_key]['name']}`.")
 
 
 if __name__ == "__main__":
