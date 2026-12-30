@@ -16,6 +16,7 @@ import openpyxl
 import streamlit as st
 
 DATA_FILE = Path(__file__).resolve().parent / "Dataset_v9.xlsx"
+SEMANTIC_MODEL = "intfloat/multilingual-e5-small"
 LANGS = ("Hindi", "English", "Persian")
 FIELD = {"Hindi": "hindi", "English": "english", "Persian": "persian"}
 SENTIMENT_BADGE = {
@@ -122,6 +123,72 @@ def search(query: str, index: list[tuple[str, str, int]], rows: list[dict], limi
     return hits[:limit]
 
 
+def build_search_entries(rows: list[dict]) -> list[dict]:
+    """One entry for each idiom variant, plus one for each literal translation."""
+    entries = []
+    for i, row in enumerate(rows):
+        for lang in ("hindi", "english", "persian"):
+            cell = row[lang]
+            if not cell:
+                continue
+            for part in re.split(r"[|/]", cell):
+                part = part.strip()
+                if part:
+                    entries.append({"row_idx": i, "lang": lang.capitalize(), "kind": "idiom", "text": part})
+        if row["literal"]:
+            entries.append({"row_idx": i, "lang": "English", "kind": "literal", "text": row["literal"]})
+    return entries
+
+
+@st.cache_resource(show_spinner=False)
+def load_semantic_index(path: str, mtime: float) -> dict | None:
+    """Load the multilingual model and make a vector for each entry once."""
+    try:
+        import numpy as np
+        from sentence_transformers import SentenceTransformer
+    except Exception:
+        return None
+    rows = load_rows(path, mtime)
+    entries = build_search_entries(rows)
+    model = SentenceTransformer(SEMANTIC_MODEL)
+    embeddings = model.encode(
+        ["passage: " + e["text"] for e in entries],
+        batch_size=64,
+        show_progress_bar=False,
+        normalize_embeddings=True,
+    )
+    return {"model": model, "entries": entries, "embeddings": np.asarray(embeddings)}
+
+
+def meaning_search(query: str, semantic: dict | None, limit: int = 5) -> list[dict]:
+    """Find rows by cosine similarity between meaning vectors."""
+    if not semantic:
+        return []
+    import numpy as np
+
+    q = semantic["model"].encode(["query: " + query], normalize_embeddings=True)[0]
+    scores = semantic["embeddings"] @ np.asarray(q)  # vectors are normalized, so dot = cosine
+    order = np.argsort(-scores)
+    hits = []
+    seen = set()
+    for i in order:
+        entry = semantic["entries"][int(i)]
+        if entry["row_idx"] in seen:
+            continue
+        seen.add(entry["row_idx"])
+        hits.append(
+            {
+                "row_idx": entry["row_idx"],
+                "lang": entry["lang"],
+                "kind": "meaning",
+                "score": float(scores[i]),
+            }
+        )
+        if len(hits) == limit:
+            break
+    return hits
+
+
 def esc(text: str) -> str:
     return html.escape(str(text or ""))
 
@@ -142,11 +209,19 @@ def text_block(label: str, text: str, rtl: bool = False, big: bool = False) -> N
     )
 
 
-def show_card(row: dict, lang: str | None = None, kind: str | None = None) -> None:
+def show_card(row: dict, lang: str | None = None, kind: str | None = None, score: float | None = None) -> None:
     with st.container(border=True):
         if lang:
-            label = {"exact": "exact match", "close": "close match", "fuzzy": "closest match"}.get(kind or "", "")
-            st.caption(f"Matched in {lang} · {label}")
+            label = {
+                "exact": "exact match",
+                "close": "close match",
+                "fuzzy": "closest match",
+                "meaning": "meaning match",
+            }.get(kind or "", "")
+            caption = f"Matched in {lang} · {label}"
+            if score is not None:
+                caption += f" · similarity {score:.2f}"
+            st.caption(caption)
         cols = st.columns(3)
         with cols[0]:
             text_block("Hindi", row["hindi"])
@@ -236,11 +311,18 @@ def main() -> None:
     rows = load_rows(str(DATA_FILE), DATA_FILE.stat().st_mtime)
     index = build_index(rows)
 
+    with st.spinner("Loading the meaning model and vectors..."):
+        semantic = load_semantic_index(str(DATA_FILE), DATA_FILE.stat().st_mtime)
+
     with st.sidebar:
         st.header("Dataset")
         st.write(f"**{len(rows)}** rows loaded from `{DATA_FILE.name}`.")
         st.write(f"Hindi: {sum(1 for r in rows if r['hindi'])} · English: {sum(1 for r in rows if r['english'])} · Persian: {sum(1 for r in rows if r['persian'])}")
         st.caption("The quiz uses only rows that have both languages.")
+        if semantic is None:
+            st.caption("Meaning search is off. Install `sentence-transformers` to turn it on.")
+        else:
+            st.caption(f"Meaning search is on: `{SEMANTIC_MODEL}`.")
 
     st.title("🌉 Idiom Bridge")
     st.caption("Type an idiom in Hindi, English or Persian and get the match in the other languages. Or play the quiz.")
@@ -267,20 +349,55 @@ def main() -> None:
         st.caption("Examples: बंदर क्या जाने अदरक का स्वाद · To cast pearls before swine · بهر خران چه کاه برند چه زعفران")
 
         if query.strip():
-            hits = search(query, index, rows)
-            if not hits:
-                st.warning("No idiom found. Check the spelling, or try another language. Use Hindi, English or Persian script, not Roman letters.")
-            else:
-                first = hits[0]
-                if first["kind"] != "exact":
-                    st.info("No exact match. Showing the closest matches.")
+            text_hits = search(query, index, rows)
+            meaning_hits = meaning_search(query, semantic)
+            exact_hits = [h for h in text_hits if h["kind"] == "exact"]
+
+            first_row = None
+            if exact_hits:
+                first = exact_hits[0]
+                first_row = first["row"]["excel_row"]
+                show_card(first["row"], first["lang"], "exact")
+            elif meaning_hits:
+                first = meaning_hits[0]
+                first["row"] = rows[first["row_idx"]]
+                first_row = first["row"]["excel_row"]
+                st.info("No exact match. Showing the closest match by meaning.")
+                show_card(first["row"], first["lang"], "meaning", first["score"])
+            elif text_hits:
+                first = text_hits[0]
+                first_row = first["row"]["excel_row"]
+                st.info("No exact match. Showing the closest matches.")
                 show_card(first["row"], first["lang"], first["kind"])
-                if len(hits) > 1:
-                    with st.expander(f"Other close matches ({len(hits) - 1})"):
-                        for hit in hits[1:]:
-                            show_card(hit["row"], hit["lang"], hit["kind"])
+            else:
+                st.warning("No idiom found. Check the spelling, or try another language. Use Hindi, English or Persian script, not Roman letters.")
+
+            if first_row is not None:
+                others = []
+                seen = {first_row}
+                for hit in meaning_hits:
+                    row = rows[hit["row_idx"]]
+                    if row["excel_row"] in seen:
+                        continue
+                    seen.add(row["excel_row"])
+                    others.append((row, hit["lang"], "meaning", hit["score"]))
+                for hit in text_hits:
+                    if hit["row"]["excel_row"] in seen:
+                        continue
+                    seen.add(hit["row"]["excel_row"])
+                    others.append((hit["row"], hit["lang"], hit["kind"], None))
+                if others:
+                    with st.expander(f"Other close matches ({len(others)})"):
+                        for row, lang, kind, score in others[:7]:
+                            show_card(row, lang, kind, score)
         else:
-            st.caption("The match works in three steps: exact text, part of the text, then spelling similarity.")
+            if semantic:
+                st.caption(
+                    "The search tries exact text first, then finds the closest meaning with cosine similarity. "
+                    "Part-text and spelling matches stay as a backup."
+                )
+            else:
+                st.caption("The match works in three steps: exact text, part of the text, then spelling similarity.")
 
     # ---------------- Quiz ----------------
     with quiz_tab:
