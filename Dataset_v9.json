@@ -1025,7 +1025,7 @@
         "A friend in need is a friend indeed"
       ],
       "persian": [
-        "دوست آن باشد که گیرد دست دوست / در پریشان حالی و درماندگی"
+        "دوست آن باشد که گیرد دست دوست، در پریشان حالی و درماندگی"
       ]
     }
   },
@@ -1041,14 +1041,14 @@
         "कहि रहीम संपति सगे, बनत बहुत बहु रीत।\nविपति कसौटी जे कसे, तेई साँचे मीत॥"
       ],
       "persian": [
-        "دوست آن باشد که گیرد دست دوست / در پریشان حالی و درماندگی"
+        "دوست آن باشد که گیرد دست دوست، در پریشان حالی و درماندگی"
       ]
     }
   },
   {
     "concept_id": "concept_021",
     "language": "persian",
-    "text_original": "دوست آن باشد که گیرد دست دوست / در پریشان حالی و درماندگی",
+    "text_original": "دوست آن باشد که گیرد دست دوست، در پریشان حالی و درماندگی",
     "literal_translation_en": "A true friend is tested in misfortune",
     "sentiment": "positive",
     "context_of_use": "To encourage a person or to show a happy feeling about a result. Use it in general talk and writing.",
@@ -10329,7 +10329,8 @@
         "To catch one's breath"
       ],
       "persian": [
-        "دل در دل نبودن / دلشوره شدید گرفتن"
+        "دل در دل نبودن",
+        "دلشوره شدید گرفتن"
       ]
     }
   },
@@ -10345,14 +10346,31 @@
         "साँस अटकना"
       ],
       "persian": [
-        "دل در دل نبودن / دلشوره شدید گرفتن"
+        "دل در دل نبودن",
+        "دلشوره شدید گرفتن"
       ]
     }
   },
   {
     "concept_id": "concept_181",
     "language": "persian",
-    "text_original": "دل در دل نبودن / دلشوره شدید گرفتن",
+    "text_original": "دل در دل نبودن",
+    "literal_translation_en": "The breath catches",
+    "sentiment": "negative",
+    "context_of_use": "To show disapproval or to describe a difficult or bad situation. Use it in general talk and writing.",
+    "equivalents": {
+      "hindi": [
+        "साँस अटकना"
+      ],
+      "english": [
+        "To catch one's breath"
+      ]
+    }
+  },
+  {
+    "concept_id": "concept_181",
+    "language": "persian",
+    "text_original": "دلشوره شدید گرفتن",
     "literal_translation_en": "The breath catches",
     "sentiment": "negative",
     "context_of_use": "To show disapproval or to describe a difficult or bad situation. Use it in general talk and writing.",
@@ -14199,7 +14217,8 @@
         "The snare of wealth"
       ],
       "persian": [
-        "دام فریب / سراب دنیا"
+        "دام فریب",
+        "سراب دنیا"
       ]
     }
   },
@@ -14215,14 +14234,31 @@
         "माया-मोह"
       ],
       "persian": [
-        "دام فریب / سراب دنیا"
+        "دام فریب",
+        "سراب دنیا"
       ]
     }
   },
   {
     "concept_id": "concept_253",
     "language": "persian",
-    "text_original": "دام فریب / سراب دنیا",
+    "text_original": "دام فریب",
+    "literal_translation_en": "Wealth and attachment",
+    "sentiment": "negative",
+    "context_of_use": "To show disapproval or to describe a difficult or bad situation. Use it in general talk and writing.",
+    "equivalents": {
+      "hindi": [
+        "माया-मोह"
+      ],
+      "english": [
+        "The snare of wealth"
+      ]
+    }
+  },
+  {
+    "concept_id": "concept_253",
+    "language": "persian",
+    "text_original": "سراب دنیا",
     "literal_translation_en": "Wealth and attachment",
     "sentiment": "negative",
     "context_of_use": "To show disapproval or to describe a difficult or bad situation. Use it in general talk and writing.",
@@ -28770,54 +28806,6 @@
       ],
       "english": [
         "Practice makes perfect"
-      ]
-    }
-  },
-  {
-    "concept_id": "concept_516",
-    "language": "hindi",
-    "text_original": "बिना मेहनत के मेवा नहीं",
-    "literal_translation_en": "If you don't suffer, you won't reach the treasure",
-    "sentiment": "positive",
-    "context_of_use": "To encourage a person or to show a happy feeling about a result. Use it in general talk and writing.",
-    "equivalents": {
-      "english": [
-        "No pain, no gain"
-      ],
-      "persian": [
-        "نابرده رنج گنج میسر نمیشود"
-      ]
-    }
-  },
-  {
-    "concept_id": "concept_516",
-    "language": "english",
-    "text_original": "No pain, no gain",
-    "literal_translation_en": "If you don't suffer, you won't reach the treasure",
-    "sentiment": "positive",
-    "context_of_use": "To encourage a person or to show a happy feeling about a result. Use it in general talk and writing.",
-    "equivalents": {
-      "hindi": [
-        "बिना मेहनत के मेवा नहीं"
-      ],
-      "persian": [
-        "نابرده رنج گنج میسر نمیشود"
-      ]
-    }
-  },
-  {
-    "concept_id": "concept_516",
-    "language": "persian",
-    "text_original": "نابرده رنج گنج میسر نمیشود",
-    "literal_translation_en": "If you don't suffer, you won't reach the treasure",
-    "sentiment": "positive",
-    "context_of_use": "To encourage a person or to show a happy feeling about a result. Use it in general talk and writing.",
-    "equivalents": {
-      "hindi": [
-        "बिना मेहनत के मेवा नहीं"
-      ],
-      "english": [
-        "No pain, no gain"
       ]
     }
   },
