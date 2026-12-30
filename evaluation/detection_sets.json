@@ -1,0 +1,1636 @@
+{
+  "seed": 777,
+  "note": "Known idioms use the fixed val/test concepts. Ordinary sentences and missing idioms are Gemini drafts checked against the dataset (exact, substring and fuzzy similarity < 0.82).",
+  "validation": {
+    "known_idioms": [
+      {
+        "lang": "hindi",
+        "concept_id": "concept_013",
+        "text": "एक फूल से माला नहीं बनती"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_015",
+        "text": "ऊँट के मुँह में जीरा"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_016",
+        "text": "नीम हकीम खतरा-ए-जान"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_073",
+        "text": "नींव का पत्थर"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_089",
+        "text": "इस हाथ दे, उस हाथ ले"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_094",
+        "text": "चोर-चोरी में पकड़ा जाना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_099",
+        "text": "एक अनार सौ बीमार"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_109",
+        "text": "दिल पर लेना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_119",
+        "text": "ज़ुबान का धनी"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_158",
+        "text": "जी ललचाना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_196",
+        "text": "कल पर छोड़ना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_197",
+        "text": "आज का काम आज करना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_318",
+        "text": "माफ़ करना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_352",
+        "text": "नादानी करना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_362",
+        "text": "मुँह मोड़ना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_382",
+        "text": "रिश्तेदारी निभाना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_398",
+        "text": "राह भूल जाना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_402",
+        "text": "अँधेरे में तीर चलाना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_428",
+        "text": "पुरानी बातें भूलना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_429",
+        "text": "पुरानी यादें ताज़ा करना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_473",
+        "text": "जूते खाना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_488",
+        "text": "चार दीवारी"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_506",
+        "text": "चने के जोर पर जाना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_523",
+        "text": "आँखें पथरा जाना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_540",
+        "text": "बिन बुलाए मेहमान"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_604",
+        "text": "पगड़ी उछालना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_605",
+        "text": "पत्थर की लकीर"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_608",
+        "text": "फूँक-फूँक कर कदम रखना"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_013",
+        "text": "One swallow does not make a summer"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_015",
+        "text": "A drop in the ocean"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_016",
+        "text": "A little knowledge is a dangerous thing"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_073",
+        "text": "The foundation stone"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_089",
+        "text": "Easy come, easy go"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_094",
+        "text": "To be caught red-handed"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_099",
+        "text": "A drop in the bucket"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_109",
+        "text": "To take something to heart"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_119",
+        "text": "True to one's word"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_158",
+        "text": "To covet something"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_196",
+        "text": "To put off until tomorrow"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_197",
+        "text": "Don't put off until tomorrow what you can do today"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_318",
+        "text": "To let bygones be bygones"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_352",
+        "text": "To act the goat"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_362",
+        "text": "To turn one's back on someone"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_382",
+        "text": "To keep up family ties"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_398",
+        "text": "To lose the plot"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_402",
+        "text": "To fly blind"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_428",
+        "text": "To let sleeping dogs lie"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_429",
+        "text": "A trip down memory lane"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_473",
+        "text": "To be beaten with shoes"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_488",
+        "text": "The four walls of home"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_506",
+        "text": "To go on a poor man's strength"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_523",
+        "text": "I miss you"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_540",
+        "text": "A party crasher"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_604",
+        "text": "To drag someone's name through the mud"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_605",
+        "text": "Set in stone"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_608",
+        "text": "To walk on eggshells"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_013",
+        "text": "با یک گل بهار نمیشود"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_015",
+        "text": "فیل را با فنجان آب دادن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_016",
+        "text": "نیم طبیب خطر جان نیم فقیه خطر ایمان"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_073",
+        "text": "سنگ بنا"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_089",
+        "text": "باد آورده را باد میبرد"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_094",
+        "text": "مچ کسی را گرفتن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_099",
+        "text": "یک مویز و صد قلندر"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_109",
+        "text": "به دل گرفتن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_119",
+        "text": "خوش‌قول بودن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_158",
+        "text": "دهان کسی آب افتادن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_196",
+        "text": "به فردا انداختن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_197",
+        "text": "کار امروز به فردا میفکن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_318",
+        "text": "گذشت کردن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_352",
+        "text": "بچگی کردن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_362",
+        "text": "روی گرداندن از کسی"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_382",
+        "text": "صله رحم کردن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_398",
+        "text": "گمراه شدن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_402",
+        "text": "تیر در تاریکی انداختن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_428",
+        "text": "پشت سر گذاشتن اتفاقات قدیمی"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_429",
+        "text": "تازه کردن خاطرات قدیمی"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_473",
+        "text": "پس‌گردنی خوردن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_488",
+        "text": "چهاردیواری"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_506",
+        "text": "با پُزِ عالی و جیب خالی جلو رفتن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_523",
+        "text": "دلم برایت تنگ شده"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_540",
+        "text": "مهمان ناخوانده"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_604",
+        "text": "آبرو ریختن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_605",
+        "text": "حرف حساب و قطعی"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_608",
+        "text": "با احتیاط قدم برداشتن"
+      }
+    ],
+    "ordinary": [
+      {
+        "lang": "hindi",
+        "text": "आज मौसम बहुत अच्छा है।"
+      },
+      {
+        "lang": "hindi",
+        "text": "मुझे सुबह जल्दी उठना पसंद है।"
+      },
+      {
+        "lang": "hindi",
+        "text": "चाय गरम है।"
+      },
+      {
+        "lang": "hindi",
+        "text": "किताब मेज पर रखी है।"
+      },
+      {
+        "lang": "hindi",
+        "text": "मेरा भाई स्कूल जाता है।"
+      },
+      {
+        "lang": "hindi",
+        "text": "आज बहुत धूप निकली है।"
+      },
+      {
+        "lang": "hindi",
+        "text": "हम कल बाजार जाएंगे।"
+      },
+      {
+        "lang": "hindi",
+        "text": "यह पानी ठंडा है।"
+      },
+      {
+        "lang": "hindi",
+        "text": "मेरी माँ खाना बना रही हैं।"
+      },
+      {
+        "lang": "hindi",
+        "text": "पिताजी दफ्तर गए हैं।"
+      },
+      {
+        "lang": "english",
+        "text": "The morning air feels quite cold today."
+      },
+      {
+        "lang": "english",
+        "text": "Please close the window before you leave."
+      },
+      {
+        "lang": "english",
+        "text": "I need to buy some milk and eggs."
+      },
+      {
+        "lang": "english",
+        "text": "She drinks a cup of coffee every morning."
+      },
+      {
+        "lang": "english",
+        "text": "We eat dinner together at six o'clock."
+      },
+      {
+        "lang": "english",
+        "text": "My brother works at a large office downtown."
+      },
+      {
+        "lang": "english",
+        "text": "He drives his car to the workplace."
+      },
+      {
+        "lang": "english",
+        "text": "The train arrives at the station on time."
+      },
+      {
+        "lang": "english",
+        "text": "They are planning a trip to the mountains."
+      },
+      {
+        "lang": "english",
+        "text": "I packed my clothes in a blue suitcase."
+      },
+      {
+        "lang": "persian",
+        "text": "من هر روز صبح قهوه می‌خورم."
+      },
+      {
+        "lang": "persian",
+        "text": "هوا امروز خیلی سرد است."
+      },
+      {
+        "lang": "persian",
+        "text": "بچه‌ها در پارک بازی می‌کنند."
+      },
+      {
+        "lang": "persian",
+        "text": "مادرم در آشپزخانه غذا می‌پزد."
+      },
+      {
+        "lang": "persian",
+        "text": "پدرم روزنامه می‌خواند."
+      },
+      {
+        "lang": "persian",
+        "text": "من به سر کار می‌روم."
+      },
+      {
+        "lang": "persian",
+        "text": "برادرم دانشجو است."
+      },
+      {
+        "lang": "persian",
+        "text": "خواهرم کتاب می‌خواند."
+      },
+      {
+        "lang": "persian",
+        "text": "ما در تهران زندگی می‌کنیم."
+      },
+      {
+        "lang": "persian",
+        "text": "خانه ما بزرگ است."
+      }
+    ],
+    "missing_idioms": [
+      {
+        "lang": "hindi",
+        "text": "अपनी गली में कुत्ता भी शेर होता है"
+      },
+      {
+        "lang": "hindi",
+        "text": "अल्लाह मेहरबान तो गधा पहलवान"
+      },
+      {
+        "lang": "hindi",
+        "text": "इधर कुआँ उधर खाई"
+      },
+      {
+        "lang": "hindi",
+        "text": "एक और एक ग्यारह होते हैं"
+      },
+      {
+        "lang": "hindi",
+        "text": "कहा राजा भोज कहां तेली गंगू"
+      },
+      {
+        "lang": "english",
+        "text": "a blessing in disguise"
+      },
+      {
+        "lang": "english",
+        "text": "a dime a dozen"
+      },
+      {
+        "lang": "english",
+        "text": "a penny for your thoughts"
+      },
+      {
+        "lang": "english",
+        "text": "actions speak louder than words"
+      },
+      {
+        "lang": "english",
+        "text": "barking up the wrong tree"
+      },
+      {
+        "lang": "persian",
+        "text": "آب که سربالا رود، قورباغه ابوعطا می‌خواند"
+      },
+      {
+        "lang": "persian",
+        "text": "آزموده را آزمودن خطاست"
+      },
+      {
+        "lang": "persian",
+        "text": "آن را که خبر شد خبری بازنیامد"
+      },
+      {
+        "lang": "persian",
+        "text": "از تو حرکت از خدا برکت"
+      },
+      {
+        "lang": "persian",
+        "text": "از حاکم شرع خواستن معجزه است"
+      }
+    ]
+  },
+  "test": {
+    "known_idioms": [
+      {
+        "lang": "hindi",
+        "concept_id": "concept_006",
+        "text": "एकता में बल है"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_022",
+        "text": "दूध का दूध पानी का पानी"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_024",
+        "text": "नौ-दो ग्यारह होना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_063",
+        "text": "गागर में सागर भरना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_078",
+        "text": "फूँक-फूँक कर पैर रखना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_088",
+        "text": "अंधेर नगरी चौपट राजा"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_103",
+        "text": "आँखें बिछाना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_121",
+        "text": "दाँत पीसना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_134",
+        "text": "हाथ साफ़ होना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_175",
+        "text": "मुँह लटकाना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_189",
+        "text": "दिल तोड़ना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_215",
+        "text": "जी-जान से लगना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_223",
+        "text": "तराजू में तौलना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_239",
+        "text": "नमक हलाल"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_251",
+        "text": "सूखा पड़ना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_255",
+        "text": "कर्ज़ का बोझ"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_259",
+        "text": "दुकान चलाना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_270",
+        "text": "झूठ बोलना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_289",
+        "text": "रौब गालिब होना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_316",
+        "text": "दया करना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_330",
+        "text": "अपनी बात पर अड़ना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_361",
+        "text": "साथ छोड़ना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_367",
+        "text": "पराया समझना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_418",
+        "text": "नाव पार लगाना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_431",
+        "text": "हाथ कंगन को आरसी क्या"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_465",
+        "text": "बगुला भगत"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_476",
+        "text": "भूखे भजन न होइ गोपाला"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_491",
+        "text": "छोटा मुँह बड़ी बात"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_495",
+        "text": "बेड़ा पार होना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_510",
+        "text": "बूँद-बूँद से सागर भरता है।"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_511",
+        "text": "बाल-बाल बचना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_514",
+        "text": "जो जागत है सो पावत है"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_520",
+        "text": "शेखचिल्ली के सपने देखना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_522",
+        "text": "भगवान आपका भला करे"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_565",
+        "text": "कोल्हू का बैल"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_610",
+        "text": "बग़लें झाँकना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_613",
+        "text": "बोलती बंद होना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_619",
+        "text": "रफूचक्कर होना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_642",
+        "text": "तबीयत नासाज़ होना"
+      },
+      {
+        "lang": "hindi",
+        "concept_id": "concept_644",
+        "text": "बिल्ली के गले में घंटी बाँधना"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_009",
+        "text": "Too many cooks spoil the broth"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_022",
+        "text": "To call a spade a spade"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_025",
+        "text": "To add lustre to something"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_070",
+        "text": "To get nowhere fast"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_071",
+        "text": "To rule the roost"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_122",
+        "text": "To make the blood boil"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_135",
+        "text": "To ward off the evil eye"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_137",
+        "text": "Under the table"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_139",
+        "text": "To sweat blood over a task"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_215",
+        "text": "To go all out"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_222",
+        "text": "To fit a mould exactly"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_223",
+        "text": "To weigh something carefully"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_234",
+        "text": "The pot calling the kettle black"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_245",
+        "text": "To pull it off"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_265",
+        "text": "Slim pickings"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_270",
+        "text": "To pull a fast one"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_289",
+        "text": "To carry a commanding air"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_290",
+        "text": "To cheer and hail"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_319",
+        "text": "To point the finger at someone"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_321",
+        "text": "Salt of the earth"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_323",
+        "text": "To have a good name"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_354",
+        "text": "To take someone for a ride"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_359",
+        "text": "To betray a friend"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_361",
+        "text": "To leave someone high and dry"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_367",
+        "text": "To give someone the cold shoulder"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_373",
+        "text": "To take a dowry"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_391",
+        "text": "The support of old age"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_425",
+        "text": "To move with the times"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_476",
+        "text": "A hungry belly has no ears"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_484",
+        "text": "The guest is a god"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_495",
+        "text": "Out of the woods"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_500",
+        "text": "To come empty-handed"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_519",
+        "text": "To overstep one's limits"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_520",
+        "text": "Don't count your chickens before they hatch"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_522",
+        "text": "More power to your elbow"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_527",
+        "text": "Empty vessels make the most noise"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_567",
+        "text": "Out for someone's blood"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_593",
+        "text": "Not to bat an eyelid after taking"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_619",
+        "text": "To vanish into thin air"
+      },
+      {
+        "lang": "english",
+        "concept_id": "concept_657",
+        "text": "Every cloud has a silver lining"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_009",
+        "text": "آشپز که دو تا شد، آش یا شور است یا بینمک"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_014",
+        "text": "سگ که پارس میکند گاز نمیگیرد"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_022",
+        "text": "سَره از ناسره جدا شدن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_053",
+        "text": "مو را از ماست کشیدن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_134",
+        "text": "دست‌درازی کردن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_137",
+        "text": "زیرزیرکی کاری کردن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_165",
+        "text": "خاکساری کردن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_180",
+        "text": "چشم کسی خون گرفتن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_187",
+        "text": "مهر کسی به دل افتادن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_202",
+        "text": "ولخرجی کردن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_211",
+        "text": "روی غلتک افتادن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_215",
+        "text": "از جان مایه گذاشتن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_225",
+        "text": "به یک جو نمیارزد"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_259",
+        "text": "مغازه را گرم نگه داشتن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_286",
+        "text": "کم گوی و گزیده گوی چون در"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_289",
+        "text": "زهرچشم گرفتن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_290",
+        "text": "شادی و هلهله کردن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_309",
+        "text": "پند و اندرز دادن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_313",
+        "text": "پذیرایی گرم کردن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_316",
+        "text": "دلسوزی کردن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_319",
+        "text": "تقصیر را گردن کسی انداختن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_323",
+        "text": "خوش‌نام بودن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_351",
+        "text": "سیاست به خرج دادن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_355",
+        "text": "دوستی کردن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_359",
+        "text": "خیانت کردن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_367",
+        "text": "خودی ندانستن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_416",
+        "text": "بر باد رفتن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_476",
+        "text": "شکم گرسنه دین و ایمان ندارد"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_495",
+        "text": "آب از آسیاب افتادن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_500",
+        "text": "دست خالی آمدن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_511",
+        "text": "یک مو مانده بود"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_514",
+        "text": "سحرخیز باش تا کامروا شوی"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_522",
+        "text": "دستت درد نکند"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_567",
+        "text": "تشنه‌ی خون کسی بودن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_593",
+        "text": "آب از آب تکان نخوردن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_610",
+        "text": "از روی شرم این‌ور و آن‌ور نگاه کردن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_619",
+        "text": "غیب شدن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_623",
+        "text": "سگ زرد برادر شغال است"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_642",
+        "text": "ناخوش احوال بودن"
+      },
+      {
+        "lang": "persian",
+        "concept_id": "concept_644",
+        "text": "زنگوله به گردن گربه بستن"
+      }
+    ],
+    "ordinary": [
+      {
+        "lang": "hindi",
+        "text": "मुझे सेब बहुत पसंद हैं।"
+      },
+      {
+        "lang": "hindi",
+        "text": "वह अंग्रेजी सीख रहा है।"
+      },
+      {
+        "lang": "hindi",
+        "text": "गाड़ी धीरे चलाओ।"
+      },
+      {
+        "lang": "hindi",
+        "text": "दरवाजा बंद कर दो।"
+      },
+      {
+        "lang": "hindi",
+        "text": "पंखा चालू कर दो।"
+      },
+      {
+        "lang": "hindi",
+        "text": "आज बहुत ठंड है।"
+      },
+      {
+        "lang": "hindi",
+        "text": "मुझे भूख लगी है।"
+      },
+      {
+        "lang": "hindi",
+        "text": "हम शाम को पार्क जाएंगे।"
+      },
+      {
+        "lang": "hindi",
+        "text": "यह फूल बहुत सुंदर है।"
+      },
+      {
+        "lang": "hindi",
+        "text": "मेरे पास एक नीला पेन है।"
+      },
+      {
+        "lang": "hindi",
+        "text": "वह गाना गा रही है।"
+      },
+      {
+        "lang": "hindi",
+        "text": "बच्चे मैदान में खेल रहे हैं।"
+      },
+      {
+        "lang": "hindi",
+        "text": "आज सोमवार है।"
+      },
+      {
+        "lang": "hindi",
+        "text": "मुझे हिंदी बोलना अच्छा लगता है।"
+      },
+      {
+        "lang": "hindi",
+        "text": "दूध फट गया है।"
+      },
+      {
+        "lang": "hindi",
+        "text": "वह घर पर नहीं है।"
+      },
+      {
+        "lang": "hindi",
+        "text": "मैंने अपना होमवर्क कर लिया है।"
+      },
+      {
+        "lang": "hindi",
+        "text": "यहाँ बहुत भीड़ है।"
+      },
+      {
+        "lang": "hindi",
+        "text": "कृपया एक कप चाय दो।"
+      },
+      {
+        "lang": "hindi",
+        "text": "मेरे जूते नए हैं।"
+      },
+      {
+        "lang": "english",
+        "text": "The students sit at their desks and listen."
+      },
+      {
+        "lang": "english",
+        "text": "He reads a book in the quiet library."
+      },
+      {
+        "lang": "english",
+        "text": "She writes notes in her notebook with a pen."
+      },
+      {
+        "lang": "english",
+        "text": "My mother cooks chicken for lunch."
+      },
+      {
+        "lang": "english",
+        "text": "The children play soccer in the yard."
+      },
+      {
+        "lang": "english",
+        "text": "It is starting to rain outside now."
+      },
+      {
+        "lang": "english",
+        "text": "I forgot to bring my umbrella today."
+      },
+      {
+        "lang": "english",
+        "text": "The sun shines brightly in the clear sky."
+      },
+      {
+        "lang": "english",
+        "text": "We wear heavy coats in the winter."
+      },
+      {
+        "lang": "english",
+        "text": "He washed his hands before eating food."
+      },
+      {
+        "lang": "english",
+        "text": "She brushed her teeth before going to sleep."
+      },
+      {
+        "lang": "english",
+        "text": "The alarm clock rings loudly at seven."
+      },
+      {
+        "lang": "english",
+        "text": "I woke up early this morning."
+      },
+      {
+        "lang": "english",
+        "text": "My father reads the newspaper at the table."
+      },
+      {
+        "lang": "english",
+        "text": "The cat sleeps on the soft sofa."
+      },
+      {
+        "lang": "english",
+        "text": "A brown dog barks at the mail carrier."
+      },
+      {
+        "lang": "english",
+        "text": "We walk our dog in the park every evening."
+      },
+      {
+        "lang": "english",
+        "text": "The flowers in the garden grow very fast."
+      },
+      {
+        "lang": "english",
+        "text": "He cuts the green grass with a mower."
+      },
+      {
+        "lang": "english",
+        "text": "She waters the plants on the balcony."
+      },
+      {
+        "lang": "persian",
+        "text": "اتاق من تمیز است."
+      },
+      {
+        "lang": "persian",
+        "text": "پنجره را باز کن."
+      },
+      {
+        "lang": "persian",
+        "text": "در را ببند."
+      },
+      {
+        "lang": "persian",
+        "text": "لطفاً به من کمک کن."
+      },
+      {
+        "lang": "persian",
+        "text": "من تشنه هستم."
+      },
+      {
+        "lang": "persian",
+        "text": "آب سرد لطفاً."
+      },
+      {
+        "lang": "persian",
+        "text": "سیب قرمز دوست دارم."
+      },
+      {
+        "lang": "persian",
+        "text": "موز زرد است."
+      },
+      {
+        "lang": "persian",
+        "text": "من نان و پنیر می‌خورم."
+      },
+      {
+        "lang": "persian",
+        "text": "امروز باران می‌بارد."
+      },
+      {
+        "lang": "persian",
+        "text": "فردا هوا آفتابی است."
+      },
+      {
+        "lang": "persian",
+        "text": "من ماشین دارم."
+      },
+      {
+        "lang": "persian",
+        "text": "اتوبوس دیر آمد."
+      },
+      {
+        "lang": "persian",
+        "text": "من به بازار رفتم."
+      },
+      {
+        "lang": "persian",
+        "text": "میوه خریدم."
+      },
+      {
+        "lang": "persian",
+        "text": "گوشی من روی میز است."
+      },
+      {
+        "lang": "persian",
+        "text": "ساعت چند است؟"
+      },
+      {
+        "lang": "persian",
+        "text": "الان ساعت پنج است."
+      },
+      {
+        "lang": "persian",
+        "text": "من خسته هستم."
+      },
+      {
+        "lang": "persian",
+        "text": "می‌خواهم بخوابم."
+      }
+    ],
+    "missing_idioms": [
+      {
+        "lang": "hindi",
+        "text": "जंगल में मोर नाचा किसने देखा"
+      },
+      {
+        "lang": "hindi",
+        "text": "जितनी चादर देखिए उतने पैर फैलाइए"
+      },
+      {
+        "lang": "hindi",
+        "text": "दूर के ढोल सुहावने होते हैं"
+      },
+      {
+        "lang": "hindi",
+        "text": "नौ सौ चूहे खाकर बिल्ली हज को चली"
+      },
+      {
+        "lang": "hindi",
+        "text": "पंचों का कहा सिर माथे पर"
+      },
+      {
+        "lang": "hindi",
+        "text": "पूत के पाँव पालने में दिख जाते हैं"
+      },
+      {
+        "lang": "hindi",
+        "text": "बड़े बोल का सिर नीचा"
+      },
+      {
+        "lang": "hindi",
+        "text": "बाप न भैया सबसे बड़ा रुपैया"
+      },
+      {
+        "lang": "hindi",
+        "text": "बेगाना शादी में अब्दुल्ला दीवाना"
+      },
+      {
+        "lang": "hindi",
+        "text": "भैंस के आगे बीन बजाए भैंस खड़ी पगुराए"
+      },
+      {
+        "lang": "hindi",
+        "text": "मन चंगा तो कठौती में गंगा"
+      },
+      {
+        "lang": "hindi",
+        "text": "मान न मान मैं तेरा मेहमान"
+      },
+      {
+        "lang": "hindi",
+        "text": "मुख में राम बगल में छुरी"
+      },
+      {
+        "lang": "hindi",
+        "text": "रस्सी जल गई पर ऐठन न गई"
+      },
+      {
+        "lang": "hindi",
+        "text": "रोज कुआँ खोदना रोज पानी पीना"
+      },
+      {
+        "lang": "hindi",
+        "text": "हिंग लगे न फिटकरी रंग चोखा होए"
+      },
+      {
+        "lang": "english",
+        "text": "bite the bullet"
+      },
+      {
+        "lang": "english",
+        "text": "bite the dust"
+      },
+      {
+        "lang": "english",
+        "text": "blessing in disguise"
+      },
+      {
+        "lang": "english",
+        "text": "burn bridges"
+      },
+      {
+        "lang": "english",
+        "text": "call it a day"
+      },
+      {
+        "lang": "english",
+        "text": "catch twenty-two"
+      },
+      {
+        "lang": "english",
+        "text": "cut corners"
+      },
+      {
+        "lang": "english",
+        "text": "cut to the chase"
+      },
+      {
+        "lang": "english",
+        "text": "devil's advocate"
+      },
+      {
+        "lang": "english",
+        "text": "dog eat dog"
+      },
+      {
+        "lang": "english",
+        "text": "down to earth"
+      },
+      {
+        "lang": "english",
+        "text": "drop the ball"
+      },
+      {
+        "lang": "persian",
+        "text": "از خرس موئی کندن غنیمت است"
+      },
+      {
+        "lang": "persian",
+        "text": "از کوزه همان تراود که در اوست"
+      },
+      {
+        "lang": "persian",
+        "text": "از نخورده بگیر و به خورده بده"
+      },
+      {
+        "lang": "persian",
+        "text": "اگر خربزه است پای لرزش هم بنشین"
+      },
+      {
+        "lang": "persian",
+        "text": "بار کج به منزل نمی‌رسد"
+      },
+      {
+        "lang": "persian",
+        "text": "باز فیلش یاد هندوستان کرده است"
+      },
+      {
+        "lang": "persian",
+        "text": "ببخشد و پشیمان شود، گرگ بیابان شود"
+      },
+      {
+        "lang": "persian",
+        "text": "بخور تا توانی به بازوی خویش"
+      },
+      {
+        "lang": "persian",
+        "text": "پرنده پر نمی‌زند"
+      },
+      {
+        "lang": "persian",
+        "text": "پشت دست را داغ کردن"
+      },
+      {
+        "lang": "persian",
+        "text": "پیاز هم توی هر آشی است"
+      },
+      {
+        "lang": "persian",
+        "text": "تا تذرو و کبک در کوه و بیابانند، خار و خاشاک را که برمی‌چیند؟"
+      },
+      {
+        "lang": "persian",
+        "text": "تو نیکی می‌کند و در دجله انداز"
+      },
+      {
+        "lang": "persian",
+        "text": "جوینده یابنده است"
+      },
+      {
+        "lang": "persian",
+        "text": "حساب به دینه، مرد هم در معامله"
+      },
+      {
+        "lang": "persian",
+        "text": "خشت اول چون نهد معمار کج، تا ثریا می‌رود دیوار کج"
+      }
+    ]
+  }
+}

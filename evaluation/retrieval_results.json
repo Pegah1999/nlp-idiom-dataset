@@ -1,0 +1,303 @@
+{
+  "text_baseline": {
+    "hindi->english": {
+      "n": 103,
+      "top1": 0.0,
+      "top3": 0.0,
+      "mrr": 0.0015
+    },
+    "hindi->persian": {
+      "n": 103,
+      "top1": 0.0,
+      "top3": 0.0,
+      "mrr": 0.0011
+    },
+    "english->hindi": {
+      "n": 105,
+      "top1": 0.0,
+      "top3": 0.0,
+      "mrr": 0.0015
+    },
+    "english->persian": {
+      "n": 105,
+      "top1": 0.0,
+      "top3": 0.0,
+      "mrr": 0.0011
+    },
+    "persian->hindi": {
+      "n": 147,
+      "top1": 0.0,
+      "top3": 0.0,
+      "mrr": 0.0015
+    },
+    "persian->english": {
+      "n": 147,
+      "top1": 0.0,
+      "top3": 0.0,
+      "mrr": 0.0015
+    },
+    "macro_avg": {
+      "top1": 0.0,
+      "top3": 0.0,
+      "mrr": 0.0014
+    }
+  },
+  "e5-small-base": {
+    "hindi->english": {
+      "n": 103,
+      "top1": 0.1262,
+      "top3": 0.233,
+      "mrr": 0.207
+    },
+    "hindi->persian": {
+      "n": 103,
+      "top1": 0.1262,
+      "top3": 0.2039,
+      "mrr": 0.1863
+    },
+    "english->hindi": {
+      "n": 105,
+      "top1": 0.2095,
+      "top3": 0.2476,
+      "mrr": 0.2563
+    },
+    "english->persian": {
+      "n": 105,
+      "top1": 0.1048,
+      "top3": 0.1524,
+      "mrr": 0.1606
+    },
+    "persian->hindi": {
+      "n": 147,
+      "top1": 0.1361,
+      "top3": 0.1973,
+      "mrr": 0.1956
+    },
+    "persian->english": {
+      "n": 147,
+      "top1": 0.0884,
+      "top3": 0.1497,
+      "mrr": 0.1386
+    },
+    "macro_avg": {
+      "top1": 0.1319,
+      "top3": 0.1973,
+      "mrr": 0.1907
+    }
+  },
+  "e5-small-finetuned": {
+    "hindi->english": {
+      "n": 103,
+      "top1": 0.1456,
+      "top3": 0.2524,
+      "mrr": 0.2234
+    },
+    "hindi->persian": {
+      "n": 103,
+      "top1": 0.165,
+      "top3": 0.301,
+      "mrr": 0.2588
+    },
+    "english->hindi": {
+      "n": 105,
+      "top1": 0.2286,
+      "top3": 0.2952,
+      "mrr": 0.2832
+    },
+    "english->persian": {
+      "n": 105,
+      "top1": 0.1714,
+      "top3": 0.2381,
+      "mrr": 0.2368
+    },
+    "persian->hindi": {
+      "n": 147,
+      "top1": 0.1293,
+      "top3": 0.1905,
+      "mrr": 0.196
+    },
+    "persian->english": {
+      "n": 147,
+      "top1": 0.0952,
+      "top3": 0.1905,
+      "mrr": 0.1699
+    },
+    "macro_avg": {
+      "top1": 0.1559,
+      "top3": 0.2446,
+      "mrr": 0.228
+    }
+  },
+  "e5-base-base": {
+    "hindi->english": {
+      "n": 103,
+      "top1": 0.1553,
+      "top3": 0.2524,
+      "mrr": 0.2289
+    },
+    "hindi->persian": {
+      "n": 103,
+      "top1": 0.0874,
+      "top3": 0.1456,
+      "mrr": 0.1434
+    },
+    "english->hindi": {
+      "n": 105,
+      "top1": 0.2381,
+      "top3": 0.3048,
+      "mrr": 0.2889
+    },
+    "english->persian": {
+      "n": 105,
+      "top1": 0.1238,
+      "top3": 0.2095,
+      "mrr": 0.1979
+    },
+    "persian->hindi": {
+      "n": 147,
+      "top1": 0.1497,
+      "top3": 0.2585,
+      "mrr": 0.2271
+    },
+    "persian->english": {
+      "n": 147,
+      "top1": 0.1088,
+      "top3": 0.1429,
+      "mrr": 0.1634
+    },
+    "macro_avg": {
+      "top1": 0.1439,
+      "top3": 0.219,
+      "mrr": 0.2083
+    }
+  },
+  "e5-base-finetuned": {
+    "hindi->english": {
+      "n": 103,
+      "top1": 0.1845,
+      "top3": 0.301,
+      "mrr": 0.2751
+    },
+    "hindi->persian": {
+      "n": 103,
+      "top1": 0.1942,
+      "top3": 0.3592,
+      "mrr": 0.2971
+    },
+    "english->hindi": {
+      "n": 105,
+      "top1": 0.2,
+      "top3": 0.3333,
+      "mrr": 0.29
+    },
+    "english->persian": {
+      "n": 105,
+      "top1": 0.2286,
+      "top3": 0.3238,
+      "mrr": 0.2912
+    },
+    "persian->hindi": {
+      "n": 147,
+      "top1": 0.1361,
+      "top3": 0.2517,
+      "mrr": 0.2273
+    },
+    "persian->english": {
+      "n": 147,
+      "top1": 0.1293,
+      "top3": 0.2177,
+      "mrr": 0.2069
+    },
+    "macro_avg": {
+      "top1": 0.1788,
+      "top3": 0.2978,
+      "mrr": 0.2646
+    }
+  },
+  "LaBSE-base": {
+    "hindi->english": {
+      "n": 103,
+      "top1": 0.2039,
+      "top3": 0.3107,
+      "mrr": 0.2769
+    },
+    "hindi->persian": {
+      "n": 103,
+      "top1": 0.233,
+      "top3": 0.3495,
+      "mrr": 0.3213
+    },
+    "english->hindi": {
+      "n": 105,
+      "top1": 0.2095,
+      "top3": 0.3429,
+      "mrr": 0.2986
+    },
+    "english->persian": {
+      "n": 105,
+      "top1": 0.2,
+      "top3": 0.3048,
+      "mrr": 0.2785
+    },
+    "persian->hindi": {
+      "n": 147,
+      "top1": 0.1905,
+      "top3": 0.3129,
+      "mrr": 0.2812
+    },
+    "persian->english": {
+      "n": 147,
+      "top1": 0.1769,
+      "top3": 0.2313,
+      "mrr": 0.2292
+    },
+    "macro_avg": {
+      "top1": 0.2023,
+      "top3": 0.3087,
+      "mrr": 0.2809
+    }
+  },
+  "LaBSE-finetuned": {
+    "hindi->english": {
+      "n": 103,
+      "top1": 0.2427,
+      "top3": 0.3398,
+      "mrr": 0.3265
+    },
+    "hindi->persian": {
+      "n": 103,
+      "top1": 0.233,
+      "top3": 0.4175,
+      "mrr": 0.3533
+    },
+    "english->hindi": {
+      "n": 105,
+      "top1": 0.2667,
+      "top3": 0.3905,
+      "mrr": 0.3536
+    },
+    "english->persian": {
+      "n": 105,
+      "top1": 0.2667,
+      "top3": 0.3905,
+      "mrr": 0.3493
+    },
+    "persian->hindi": {
+      "n": 147,
+      "top1": 0.2177,
+      "top3": 0.3741,
+      "mrr": 0.3258
+    },
+    "persian->english": {
+      "n": 147,
+      "top1": 0.2177,
+      "top3": 0.3129,
+      "mrr": 0.2883
+    },
+    "macro_avg": {
+      "top1": 0.2408,
+      "top3": 0.3709,
+      "mrr": 0.3328
+    }
+  }
+}

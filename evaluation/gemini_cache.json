@@ -1,0 +1,670 @@
+{
+ "ret|hindi->english|फूँक-फूँक कर पैर रखना|concept_616,concept_060,concept_601,concept_598,concept_330": {
+  "choice": null,
+  "reason": "The user's idiom 'फूँक-फूँक कर पैर रखना' means to act very cautiously or carefully, and none of the provided options share this meaning."
+ },
+ "ret|hindi->english|आँखें बिछाना|concept_105,concept_138,concept_490,concept_179,concept_164": {
+  "choice": null,
+  "reason": "The idiom 'आँखें बिछाना' means to welcome someone warmly and eagerly, which does not match any of the provided options."
+ },
+ "ret|hindi->english|दिल लगना|concept_114,concept_069,concept_188,concept_109,concept_617": {
+  "choice": null,
+  "reason": "'दिल लगना' means to be engrossed, to feel at home, or to fall in love/find peace in a place or with someone, which does not match any of the provided options."
+ },
+ "ret|hindi->english|अक्ल का दुश्मन|concept_639,concept_443,concept_454,concept_342,concept_147": {
+  "choice": null,
+  "reason": "The idiom 'अक्ल का दुश्मन' means a fool or a stupid person, and none of the provided options convey this meaning."
+ },
+ "ret|hindi->english|दया करना|concept_316,concept_156,concept_575,concept_314,concept_188": {
+  "choice": 1,
+  "reason": "Option 1 accurately matches the user's idiom 'दया करना' with 'To show mercy' and 'دلسوزی کردن'."
+ },
+ "ret|hindi->english|साख होना|concept_304,concept_302,concept_190,concept_311,concept_333": {
+  "choice": null,
+  "reason": "The Hindi idiom 'साख होना' means to have credibility, reputation, or good standing. None of the provided options share this meaning."
+ },
+ "ret|hindi->english|साथ छोड़ना|concept_215,concept_213,concept_407,concept_307,concept_614": {
+  "choice": null,
+  "reason": "The user's idiom 'साथ छोड़ना' means 'to abandon' or 'to leave someone's side', which does not match the meaning of any of the provided options."
+ },
+ "ret|hindi->english|पराया समझना|concept_388,concept_368,concept_187,concept_118,concept_358": {
+  "choice": null,
+  "reason": "'पराया समझना' means to treat someone as a stranger or outsider, which does not match the meanings of the provided options."
+ },
+ "ret|hindi->english|दहेज़ लेना|concept_373,concept_304,concept_302,concept_256,concept_218": {
+  "choice": 1,
+  "reason": "Option 1 has the exact matching idiom 'दहेज़ लेना' with the corresponding English and Persian translations and meanings."
+ },
+ "ret|hindi->english|हाथ कंगन को आरसी क्या|concept_464,concept_225,concept_630,concept_007,concept_098": {
+  "choice": null,
+  "reason": "None of the provided options share the meaning of 'हाथ कंगन को आरसी क्या', which means 'visible things do not need any proof' (प्रत्यक्ष को प्रमाण की आवश्यकता नहीं होती)."
+ },
+ "ret|hindi->english|आग का दरिया पार करना|concept_399,concept_458,concept_607,concept_459,concept_414": {
+  "choice": 2,
+  "reason": "Option 2 correctly matches the user's Hindi idiom 'आग का दरिया पार करना' with its English equivalent 'To go through a trial by fire' and the Persian equivalent 'از هفت‌خوان رستم گذشتن', sharing the meaning of enduring a very difficult test or ordeal."
+ },
+ "ret|hindi->english|बगुला भगत|concept_566,concept_052,concept_465,concept_447,concept_207": {
+  "choice": 3,
+  "reason": "Option 3 lists 'बगुला भगत' along with its accurate cross-linguistic equivalents and English meaning ('a person who acts holy but is dishonest')."
+ },
+ "ret|hindi->english|अतिथि देवो भव|concept_484,concept_483,concept_335,concept_313,concept_639": {
+  "choice": 1,
+  "reason": "Option 1 directly matches the idiom 'अतिथि देवो भव' (The guest is a god) with its exact cultural and semantic equivalents in English and Persian ('مهمان حبیب خداست')."
+ },
+ "ret|hindi->english|छोटा मुँह बड़ी बात|concept_541,concept_016,concept_505,concept_325,concept_558": {
+  "choice": null,
+  "reason": "None of the provided options convey the meaning of 'छोटा मुँह बड़ी बात' (making a big statement beyond one's status or capability)."
+ },
+ "ret|hindi->english|बूँद-बूँद से सागर भरता है।|concept_422,concept_657,concept_527,concept_622,concept_640": {
+  "choice": null,
+  "reason": "None of the options express the meaning of 'बूँद-बूँद से सागर भरता है' (Many a little makes a mickle / small contributions add up over time)."
+ },
+ "ret|hindi->english|दूध के दाँत न टूटना|concept_466,concept_513,concept_440,concept_014,concept_593": {
+  "choice": null,
+  "reason": "None of the provided options share the meaning of 'दूध के दाँत न टूटना', which idiomatically means to be inexperienced, immature, or lacking worldly knowledge."
+ },
+ "ret|hindi->english|बग़लें झाँकना|concept_279,concept_619,concept_054,concept_340,concept_062": {
+  "choice": null,
+  "reason": "The Hindi idiom 'बग़लें झाँकना' means to look sideways in embarrassment, helplessness, or confusion when caught or unable to answer, whereas none of the provided options share this meaning."
+ },
+ "ret|hindi->english|अँधेरी रात के बाद सवेरा होता है|concept_421,concept_622,concept_633,concept_624,concept_460": {
+  "choice": null,
+  "reason": "The user's idiom 'अँधेरी रात के बाद सवेरा होता है' means that difficult times are always followed by good times (hope after despair). None of the provided options share this exact meaning; the closest option (Option 1) refers to calm after a storm, which is conceptually similar but distinct in its focus on peace rather than dawn/hope."
+ },
+ "ret|hindi->persian|एक हाथ से ताली नहीं बजती|concept_006,concept_013,concept_097,concept_527,concept_070": {
+  "choice": 1,
+  "reason": "Option 1 accurately matches the idiom 'एक हाथ से ताली नहीं बजती' with its equivalent English idiom 'It takes two to tango' and Persian equivalent 'یک دست صدا ندارد'."
+ },
+ "ret|hindi->persian|एकता में बल है|concept_222,concept_101,concept_652,concept_360,concept_425": {
+  "choice": null,
+  "reason": "The user's idiom 'एकता में बल है' means 'Union is strength' or 'Unity is strength', which is not matched by any of the provided options."
+ },
+ "ret|hindi->persian|बहुत से जोगी मठ उजाड़|concept_088,concept_527,concept_063,concept_286,concept_657": {
+  "choice": null,
+  "reason": "None of the provided options share the meaning of the Hindi idiom 'बहुत से जोगी मठ उजाड़' (Too many cooks spoil the broth / Too many leaders ruin an institution)."
+ },
+ "ret|hindi->persian|दाल न गलना|concept_646,concept_640,concept_271,concept_495,concept_443": {
+  "choice": null,
+  "reason": "The idiom 'दाल न गलना' means 'to fail to achieve one's purpose' or 'to not succeed', and none of the provided options share this meaning."
+ },
+ "ret|hindi->persian|पापड़ बेलना|concept_279,concept_062,concept_602,concept_175,concept_616": {
+  "choice": null,
+  "reason": "The Hindi idiom 'पापड़ बेलना' means to go through a lot of hard work, struggles, or difficulties to achieve something. None of the provided options share this meaning."
+ },
+ "ret|hindi->persian|अंधेर नगरी चौपट राजा|concept_001,concept_090,concept_012,concept_063,concept_237": {
+  "choice": null,
+  "reason": "The idiom 'अंधेर नगरी चौपट राजा' means a place of complete lawlessness, chaos, and foolish governance, whereas the provided options correspond to different idioms such as 'अंधों में काना राजा' (an ordinary person seems great among the ignorant). Therefore, none of the options share the exact meaning."
+ },
+ "ret|hindi->persian|मुँह लटकाना|concept_116,concept_126,concept_148,concept_340,concept_061": {
+  "choice": 2,
+  "reason": "The Hindi idiom 'मुँह लटकाना' means to be sad, depressed, or to sulk/show disappointment, which aligns with 'لب و لوچه آویزان کردن' (to hang one's lips/face) listed in Option 2."
+ },
+ "ret|hindi->persian|अपने होश में होना|concept_109,concept_365,concept_181,concept_138,concept_188": {
+  "choice": null,
+  "reason": "The idiom 'अपने होश में होना' means 'to be in one's senses' or 'to be conscious/rational', which does not match the meaning of any of the provided options."
+ },
+ "ret|hindi->persian|गाड़ी पटरी पर आना|concept_427,concept_399,concept_245,concept_246,concept_330": {
+  "choice": 3,
+  "reason": "The Hindi idiom 'गाड़ी पटरी पर आना' means for a situation or work to return to a normal, successful track after disruption, which closely aligns with 'काम बनना' (for a task to succeed or progress well)."
+ },
+ "ret|hindi->persian|तराजू में तौलना|concept_223,concept_344,concept_261,concept_201,concept_135": {
+  "choice": 1,
+  "reason": "Option 1 correctly matches the literal Hindi idiom 'तराजू में तौलना' with its equivalent meanings across English ('To weigh something carefully') and Persian ('سبک و سنگین کردن'), capturing the exact concept of careful consideration."
+ },
+ "ret|hindi->persian|अक्ल का दुश्मन|concept_454,concept_453,concept_464,concept_571,concept_388": {
+  "choice": null,
+  "reason": "The idiom 'अक्ल का दुश्मन' means 'a fool' or 'a stupid person', whereas all the provided options relate to enmity, deferred promises, hollow threats, or estranged relationships. None of the options share the same meaning."
+ },
+ "ret|hindi->persian|दुकान चलाना|concept_259,concept_480,concept_211,concept_252": {
+  "choice": 1,
+  "reason": "Option 1 accurately reflects the literal and contextual meaning of the Hindi idiom 'दुकान चलाना' (to run a business/shop) along with its direct equivalents in English and Persian."
+ },
+ "ret|hindi->persian|मुट्ठी भर अनाज|concept_434,concept_064,concept_447,concept_131,concept_200": {
+  "choice": 1,
+  "reason": "Option 1 accurately matches the literal and figurative meaning of the user's idiom 'मुट्ठी भर अनाज' (a pinch/handful of grain, representing a very small amount of food)."
+ },
+ "ret|hindi->persian|मौन रहना बेहतर है|concept_576,concept_502,concept_098,concept_627,concept_308": {
+  "choice": null,
+  "reason": "The user's idiom 'मौन रहना बेहतर है' means 'It is better to remain silent', which does not match the meanings of the provided options (e.g., sleeping, staying silent while others talk, empty show, prevention, or keeping a secret)."
+ },
+ "ret|hindi->persian|जय-जयकार करना|concept_056,concept_401,concept_290,concept_592,concept_323": {
+  "choice": 3,
+  "reason": "Option 3 correctly matches the idiom 'जय-जयकार करना' with its English equivalent 'To cheer and hail' and Persian equivalent 'شادی و هلهله کردن', meaning to shout praise and joy for someone."
+ },
+ "ret|hindi->persian|अपनी बात पर अड़ना|concept_330,concept_159,concept_060,concept_138,concept_211": {
+  "choice": 1,
+  "reason": "Option 1 directly matches the user's idiom 'अपनी बात पर अड़ना' in Hindi, English ('To dig one's heels in'), and Persian, sharing the exact meaning."
+ },
+ "ret|hindi->persian|नंगे पाँव आना|concept_500,concept_178,concept_295,concept_371,concept_132": {
+  "choice": null,
+  "reason": "None of the provided options accurately match the meaning of the Hindi idiom 'नंगे पाँव आना' (to arrive barefoot, i.e., unprepared, suddenly, or in a humble/destitute manner). Option 1 translates it as 'to come empty-handed' (which corresponds to 'खाली हाथ आना'), making it conceptually distinct."
+ },
+ "ret|hindi->persian|अधजल गगरी छलकत जाए|concept_422,concept_495,concept_468,concept_541,concept_112": {
+  "choice": null,
+  "reason": "None of the provided options share the meaning of the Hindi idiom 'अधजल गगरी छलकत जाए' (An empty vessel makes much noise / superficial persons make the greatest display)."
+ },
+ "ret|hindi->persian|ऊँट किस करवट बैठता है|concept_467,concept_052,concept_465,concept_005,concept_507": {
+  "choice": null,
+  "reason": "None of the provided options have the same meaning as the idiom 'ऊँट किस करवट बैठता है' (which means to wait and see how a situation turns out or who will win)."
+ },
+ "ret|hindi->persian|रफूचक्कर होना|concept_132,concept_295,concept_172,concept_030": {
+  "choice": null,
+  "reason": "The user's idiom 'रफूचक्कर होना' means 'to run away' or 'to flee', which does not match any of the provided options."
+ },
+ "ret|english->hindi|A hard nut to crack|concept_439,concept_571,concept_527,concept_058,concept_003": {
+  "choice": null,
+  "reason": "None of the provided options share the meaning of 'A hard nut to crack', which means a difficult problem or person to deal with."
+ },
+ "ret|english->hindi|In a nutshell|concept_342,concept_333,concept_167,concept_284,concept_613": {
+  "choice": null,
+  "reason": "None of the options have the same meaning as 'In a nutshell', which means to summarize or express something in very few words."
+ },
+ "ret|english->hindi|To rule the roost|concept_497,concept_214,concept_259,concept_499,concept_267": {
+  "choice": null,
+  "reason": "None of the provided options share the meaning of 'To rule the roost', which means to be in charge, dominate, or be the master."
+ },
+ "ret|english->hindi|To be light-fingered|concept_134,concept_353,concept_215,concept_351,concept_164": {
+  "choice": 1,
+  "reason": "Option 1 accurately matches the idiom 'To be light-fingered' with its meaning of having a habit of stealing small things across Hindi, English, and Persian."
+ },
+ "ret|english->hindi|To weigh something carefully|concept_223,concept_498,concept_261,concept_643,concept_566": {
+  "choice": 1,
+  "reason": "Option 1 explicitly matches the user's idiom 'To weigh something carefully' in English, along with its Hindi and Persian equivalents meaning to think about something carefully before deciding."
+ },
+ "ret|english->hindi|Not worth a red cent|concept_464,concept_538,concept_225,concept_593,concept_224": {
+  "choice": 3,
+  "reason": "Option 3 includes the English idiom 'Not worth a red cent' along with its direct equivalents in Hindi and Persian meaning 'to have no value or use'."
+ },
+ "ret|english->hindi|Loyal to one's salt|concept_239,concept_238,concept_240,concept_086,concept_567": {
+  "choice": 1,
+  "reason": "Option 1 directly matches the idiom 'Loyal to one's salt' with the Hindi 'नमक हलाल' and Persian 'نمک‌به‌حلال', sharing the exact meaning of being faithful and thankful to one's helper."
+ },
+ "ret|english->hindi|Up to one's eyes in debt|concept_104,concept_179,concept_255,concept_172,concept_167": {
+  "choice": 3,
+  "reason": "Option 3 matches the user's idiom 'Up to one's eyes in debt' with corresponding Hindi and Persian translations and meanings related to heavy debt."
+ },
+ "ret|english->hindi|A store of good fortune|concept_432,concept_231,concept_242,concept_098,concept_254": {
+  "choice": 5,
+  "reason": "Option 5 explicitly conveys the meaning of wealth and good fortune, matching the user's idiom 'A store of good fortune'."
+ },
+ "ret|english->hindi|To pull a fast one|concept_292,concept_262,concept_376,concept_601,concept_612": {
+  "choice": null,
+  "reason": "None of the options share the meaning of 'To pull a fast one', which means to trick or swindle someone."
+ },
+ "ret|english->hindi|To have a good head on one's shoulders|concept_107,concept_168,concept_621,concept_323,concept_154": {
+  "choice": null,
+  "reason": "The idiom 'To have a good head on one's shoulders' means to be sensible and intelligent, which does not match any of the provided options."
+ },
+ "ret|english->hindi|To take a dowry|concept_373,concept_257,concept_374,concept_256,concept_304": {
+  "choice": 1,
+  "reason": "Option 1 directly matches the idiom 'To take a dowry' in Hindi, English, and its conceptual equivalent in Persian (شیربها گرفتن/جهیزیه گرفتن with a high similarity score of 0.89)."
+ },
+ "ret|english->hindi|To weather the storm|concept_423,concept_407,concept_036,concept_422,concept_421": {
+  "choice": 2,
+  "reason": "'To weather the storm' means to survive or successfully deal with a difficult situation, which aligns closely with 'मुसीबत से छूटना' / 'To get off the hook' / 'از گرفتاری رها شدن' (escaping/surviving a difficult situation safely)."
+ },
+ "ret|english->hindi|A wolf in sheep's clothing|concept_023,concept_565,concept_463,concept_564,concept_015": {
+  "choice": 1,
+  "reason": "Option 1 has the exact same meaning ('A hidden enemy who pretends to be a friend') as the user's idiom 'A wolf in sheep's clothing'."
+ },
+ "ret|english->hindi|The early bird catches the worm|concept_234,concept_469,concept_514,concept_629,concept_661": {
+  "choice": 3,
+  "reason": "Option 3 directly matches the user's idiom 'The early bird catches the worm' with the exact same English meaning ('the person who acts early gets the reward') and its Hindi and Persian equivalents ('जो जागत है सो पावत है' and 'سحرخیز باش تا کامروا شوی')."
+ },
+ "ret|english->hindi|You are still wet behind the ears|concept_503,concept_153,concept_622,concept_651,concept_172": {
+  "choice": null,
+  "reason": "The idiom 'wet behind the ears' means inexperienced, immature, or naive. None of the provided options share this meaning (Option 1 means gullible, Option 2 means stubborn/refusing to listen, Option 3 means compounding troubles, Option 4 means the final breaking point, and Option 5 means merciless)."
+ },
+ "ret|english->hindi|To soothe someone's pain|concept_185,concept_575,concept_316,concept_645,concept_124": {
+  "choice": 2,
+  "reason": "Option 2 contains the exact English translation 'To soothe someone's pain' as well as equivalent idioms in Hindi ('घाव पर मरहम लगाना') and Persian ('مرهم روی زخم گذاشتن')."
+ },
+ "ret|english->hindi|Not to bat an eyelid after taking|concept_640,concept_593,concept_563,concept_588,concept_661": {
+  "choice": 2,
+  "reason": "Option 2 contains the exact English idiom 'Not to bat an eyelid after taking' along with its corresponding Hindi and Persian equivalents and matching meaning."
+ },
+ "ret|english->hindi|To call the shots|concept_292,concept_413,concept_233,concept_591,concept_612": {
+  "choice": 3,
+  "reason": "'To call the shots' means to be in the position of making decisions or being in control, which aligns with 'बाज़ी मारना' / 'دست بالا را داشتن' (having the upper hand/taking control) in option 3."
+ },
+ "ret|english->persian|To rule the roost|concept_214,concept_211,concept_252,concept_049": {
+  "choice": null,
+  "reason": "None of the options have the same meaning as 'To rule the roost', which means to be in charge, exercise authority, or dominate. Option 1 means to win a contest, Option 2 means to return to normal, Option 3 means to settle down and raise a family, and Option 4 means to spoil a plan."
+ },
+ "ret|english->persian|When the cat's away, the mice will play|concept_008,concept_014,concept_507,concept_234,concept_040": {
+  "choice": null,
+  "reason": "None of the provided options convey the meaning of 'When the cat's away, the mice will play' (which means subordinates misbehave in the absence of authority)."
+ },
+ "ret|english->persian|To call it quits|concept_303,concept_361,concept_419,concept_216,concept_202": {
+  "choice": null,
+  "reason": "None of the provided options share the exact meaning of 'to call it quits', which means to stop doing something, such as work or an activity. Option 3 is the closest in terms of stopping travel or work, but its definition and idioms do not match the specific meaning of deciding to stop an activity."
+ },
+ "ret|english->persian|To cheer and hail|concept_290,concept_026,concept_128,concept_248,concept_126": {
+  "choice": 1,
+  "reason": "Option 1 has the exact same Hindi, English, and Persian equivalents with a high similarity score matching the user's idiom 'To cheer and hail'."
+ },
+ "ret|english->persian|To give advice|concept_309,concept_310,concept_028,concept_115,concept_437": {
+  "choice": 1,
+  "reason": "Option 1 directly matches the literal and semantic meaning of the user's idiom 'To give advice' across Hindi, English, and Persian."
+ },
+ "ret|english->persian|To show mercy|concept_316,concept_382,concept_124,concept_317,concept_156": {
+  "choice": 1,
+  "reason": "Option 1 directly matches the user's idiom 'To show mercy' in both meaning and translation across Hindi, English, and Persian."
+ },
+ "ret|english->persian|To point the finger at someone|concept_556,concept_103,concept_082,concept_339,concept_034": {
+  "choice": null,
+  "reason": "None of the provided options have the meaning of 'To point the finger at someone' (to accuse or blame someone)."
+ },
+ "ret|english->persian|To take someone for a ride|concept_364,concept_419,concept_218,concept_094,concept_498": {
+  "choice": null,
+  "reason": "None of the provided options share the meaning of 'To take someone for a ride', which means to deceive or cheat someone."
+ },
+ "ret|english->persian|To betray a friend|concept_359,concept_355,concept_384,concept_369,concept_303": {
+  "choice": 1,
+  "reason": "Option 1 has the English translation 'To betray a friend' and the exact meaning of betraying a friend."
+ },
+ "ret|english->persian|To leave someone high and dry|concept_354,concept_177,concept_364,concept_283,concept_107": {
+  "choice": null,
+  "reason": "None of the provided options share the meaning of 'To leave someone high and dry' (which means to abandon someone in a difficult situation without help)."
+ },
+ "ret|english->persian|Heart to heart meeting|concept_032,concept_192,concept_132,concept_268,concept_365": {
+  "choice": 5,
+  "reason": "Option 5 explicitly lists the English idiom 'Heart to heart meeting' with its corresponding Hindi ('दिल से दिल मिलना') and Persian equivalents, matching the user's idiom."
+ },
+ "ret|english->persian|The support of old age|concept_391,concept_620,concept_115,concept_428,concept_364": {
+  "choice": 1,
+  "reason": "Option 1 has the exact same meaning ('the support of old age') and matches the user's idiom across Hindi, English, and Persian."
+ },
+ "ret|english->persian|To go down the drain|concept_416,concept_445,concept_495,concept_211,concept_216": {
+  "choice": 1,
+  "reason": "Option 1 matches the exact meaning and idiom 'To go down the drain'."
+ },
+ "ret|english->persian|Proof needs no witness|concept_431,concept_271,concept_636,concept_476,concept_007": {
+  "choice": 1,
+  "reason": "Option 1 explicitly lists 'Proof needs no witness' and matches the meaning of a clear truth needing no further proof."
+ },
+ "ret|english->persian|The proof of the pudding is in the eating|concept_549,concept_087,concept_269,concept_460,concept_622": {
+  "choice": null,
+  "reason": "None of the provided options convey the meaning of 'The proof of the pudding is in the eating', which means that the actual value or quality of something can only be judged after it has been tested or tried, rather than by its appearance or initial claims."
+ },
+ "ret|english->persian|Out with the old, in with the new|concept_428,concept_461,concept_039,concept_429,concept_011": {
+  "choice": 2,
+  "reason": "Option 2 contains the exact English idiom 'Out with the old, in with the new' along with its corresponding translations and meanings in Hindi and Persian."
+ },
+ "ret|english->persian|A hungry belly has no ears|concept_476,concept_077,concept_527,concept_014,concept_462": {
+  "choice": 1,
+  "reason": "Option 1 explicitly lists 'A hungry belly has no ears' as its English counterpart, matching the user's idiom."
+ },
+ "ret|english->persian|All bark and no bite|concept_063,concept_646,concept_207,concept_286,concept_417": {
+  "choice": null,
+  "reason": "None of the provided options share the meaning of 'All bark and no bite', which means threatening or talking big without actually taking action."
+ },
+ "ret|english->persian|Two of a kind|concept_512,concept_223,concept_226,concept_048,concept_451": {
+  "choice": null,
+  "reason": "None of the provided options convey the meaning of 'Two of a kind', which refers to two people or things that are very similar to each other."
+ },
+ "ret|persian->hindi|هفت‌خان رستم|concept_263,concept_264,concept_470,concept_469,concept_482": {
+  "choice": null,
+  "reason": "None of the provided options have the same meaning as 'هفت‌خان رستم', which refers to a series of formidable and difficult trials or obstacles (based on the seven labors of Rostam in Persian mythology)."
+ },
+ "ret|persian->hindi|کار حضرت فیل|concept_468,concept_629,concept_216,concept_565,concept_462": {
+  "choice": null,
+  "reason": "The Persian idiom 'کار حضرت فیل' means a monumental, extremely difficult task that only someone of great capability can accomplish, which does not match the meanings provided in any of the options."
+ },
+ "ret|persian->hindi|کوه کندن|concept_012,concept_250,concept_376,concept_214,concept_003": {
+  "choice": null,
+  "reason": "The Persian idiom 'کوه کندن' literally means 'to dig a mountain' and is used to describe undertaking an extremely difficult, arduous task or showing immense effort and perseverance (often associated with the legendary story of Farhad and Shirin). None of the provided options share this exact meaning; option 5 describes a large effort with a small result (کوه موش زاییده است), but the idiom itself ('کوه کندن') focuses on the strenuous labor rather than the disproportionately small outcome."
+ },
+ "ret|persian->hindi|محفل را نورانی کردن|concept_544,concept_026,concept_497,concept_043,concept_602": {
+  "choice": null,
+  "reason": "The idiom 'محفل را نورانی کردن' means to brighten or grace a gathering with one's presence, which does not match the meanings in the provided options."
+ },
+ "ret|persian->hindi|دست به عصا راه رفتن|concept_078,concept_608,concept_034,concept_219,concept_387": {
+  "choice": 1,
+  "reason": "Option 1 explicitly includes the exact Persian idiom 'دست به عصا راه رفتن' along with its equivalents meaning to act very carefully."
+ },
+ "ret|persian->hindi|بی‌گدار به آب نزدن|concept_588,concept_593,concept_224,concept_582,concept_092": {
+  "choice": null,
+  "reason": "The Persian idiom 'بی‌گدار به آب نزدن' means to act cautiously and not take risks without preparation, which does not match any of the provided options."
+ },
+ "ret|persian->hindi|چشم به راه بودن|concept_161,concept_167,concept_136,concept_192,concept_559": {
+  "choice": null,
+  "reason": "The user's idiom 'چشم به راه بودن' means 'to wait eagerly for someone', and none of the provided options share this meaning."
+ },
+ "ret|persian->hindi|قدم کسی را روی چشم گذاشتن|concept_192,concept_135,concept_146,concept_136,concept_137": {
+  "choice": null,
+  "reason": "The user's idiom 'قدم کسی را روی چشم گذاشتن' means to welcome someone warmly or treat them with great respect and honor. None of the provided options convey this meaning."
+ },
+ "ret|persian->hindi|دندان قروچه کردن|concept_028,concept_121,concept_170,concept_126,concept_474": {
+  "choice": 2,
+  "reason": "Option 2 directly includes the Persian idiom 'دندان قروچه کردن' and matches its exact meaning of grinding teeth in rage."
+ },
+ "ret|persian->hindi|دست‌درازی کردن|concept_219,concept_218,concept_328,concept_034": {
+  "choice": null,
+  "reason": "The Persian idiom 'دست‌درازی کردن' typically means to encroach, meddle, or commit aggression/theft (violating boundaries), which does not match any of the provided options (option 1 is about starting work, option 2 is about helping, option 3 is about begging/requesting, and option 4 is about controlling someone)."
+ },
+ "ret|persian->hindi|دل بستن|concept_188,concept_183,concept_187,concept_186,concept_189": {
+  "choice": 3,
+  "reason": "Option 3 lists 'دل بستن' as a direct Persian equivalent for the idiom meaning to feel attached and comfortable with someone."
+ },
+ "ret|persian->hindi|مهر کسی به دل افتادن|concept_187,concept_156,concept_111,concept_365,concept_160": {
+  "choice": 1,
+  "reason": "Option 1 explicitly includes the exact Persian idiom 'مهر کسی به دل افتادن' with matching Hindi, English, and Persian equivalents expressing the same meaning."
+ },
+ "ret|persian->hindi|دل باختن|concept_160,concept_187,concept_189,concept_188,concept_176": {
+  "choice": 2,
+  "reason": "The Persian idiom 'دل باختن' (literally to lose one's heart, meaning to fall in love or become deeply attached) is explicitly listed among the equivalent expressions in Option 2, which aligns with its meaning of emotional attachment."
+ },
+ "ret|persian->hindi|دل کسی را شکستن|concept_189,concept_185,concept_186,concept_187,concept_176": {
+  "choice": 1,
+  "reason": "Option 1 directly corresponds to the user's Persian idiom 'دل کسی را شکستن' (to break someone's heart), sharing the exact linguistic form, meaning, and a very high similarity score of 0.94."
+ },
+ "ret|persian->hindi|تقصیر را گردن کسی انداختن|concept_498,concept_228,concept_621,concept_232,concept_612": {
+  "choice": null,
+  "reason": "The user's idiom 'تقصیر را گردن کسی انداختن' means 'to blame someone else', and none of the provided options convey this meaning."
+ },
+ "ret|persian->hindi|دوستی کردن|concept_355,concept_357,concept_384,concept_356,concept_382": {
+  "choice": 1,
+  "reason": "Option 1 accurately matches the literal meaning and translation of the Persian idiom 'دوستی کردن' (to make friends)."
+ },
+ "ret|persian->hindi|خیانت کردن|concept_270,concept_352,concept_336,concept_322,concept_359": {
+  "choice": 5,
+  "reason": "Option 5 explicitly includes the Persian idiom 'خیانت کردن' with the correct meaning of betrayal and breaking trust."
+ },
+ "ret|persian->hindi|عصای پیری|concept_391,concept_435,concept_651,concept_023,concept_605": {
+  "choice": 1,
+  "reason": "Option 1 provides the exact Persian idiom 'عصای پیری' along with its correct translation and meaning: a person who cares for parents in their old age."
+ },
+ "ret|persian->hindi|گرگ در لباس میش|concept_023,concept_536,concept_015,concept_564,concept_469": {
+  "choice": 1,
+  "reason": "The user's Persian idiom 'گرگ در لباس میش' (wolf in sheep's clothing) shares the exact meaning of a deceptive hidden enemy with Option 1 ('A snake in the grass' / 'आस्तीन का साँप')."
+ },
+ "ret|persian->hindi|آب زیر کاه|concept_606,concept_416,concept_578,concept_564,concept_417": {
+  "choice": null,
+  "reason": "The idiom 'آب زیر کاه' (literally: water under the straw) means a treacherous, deceitful, or underhanded person who appears harmless on the surface. None of the provided options match this meaning."
+ },
+ "ret|persian->hindi|اندک اندک جمع گردد وانگهی دریا شود|concept_541,concept_569,concept_510,concept_063,concept_606": {
+  "choice": 3,
+  "reason": "Option 3 includes the exact Persian idiom 'اندک اندک جمع گردد وانگهی دریا شود' with its equivalent meaning in Hindi ('बूँद-बूँद से सागर भरता है') and English ('Rome wasn't built in a day')."
+ },
+ "ret|persian->hindi|مرگ از بیخ گوشم رد شد|concept_016,concept_524,concept_153,concept_286,concept_563": {
+  "choice": null,
+  "reason": "None of the provided options have the same meaning as the Persian idiom 'مرگ از بیخ گوشم رد شد' (which means 'Death passed close to my ear' / 'I had a close brush with death')."
+ },
+ "ret|persian->hindi|از دهان شیر بیرون آمدن|concept_505,concept_031,concept_193,concept_077,concept_517": {
+  "choice": null,
+  "reason": "The Persian idiom 'از دهان شیر بیرون آمدن' literally means 'to come out of the lion's mouth,' signifying escaping from a great and imminent danger. None of the provided options share this meaning."
+ },
+ "ret|persian->hindi|یک مو مانده بود|concept_611,concept_081,concept_651,concept_393,concept_511": {
+  "choice": 5,
+  "reason": "Option 5 explicitly includes the Persian idiom 'یک مو مانده بود' with the corresponding Hindi ('बाल-बाल बचना') and English ('By the skin of one's teeth') idioms, meaning to escape danger by a very small margin."
+ },
+ "ret|persian->hindi|دستت درد نکند|concept_185,concept_150,concept_611,concept_588,concept_144": {
+  "choice": null,
+  "reason": "The user's idiom 'دستت درد نکند' translates to 'May your hands not ache' (an expression of gratitude/thank you), and none of the provided options share this meaning."
+ },
+ "ret|persian->hindi|تشنه‌ی خون کسی بودن|concept_140,concept_166,concept_122,concept_139,concept_180": {
+  "choice": 2,
+  "reason": "The user's idiom 'تشنه‌ی خون کسی بودن' means to intensely desire to kill or harm someone, which matches Option 2 ('تشنه به خون کسی بودن' / 'Thirsty for blood')."
+ },
+ "ret|persian->hindi|آب از آب تکان نخوردن|concept_588,concept_606,concept_224,concept_569,concept_014": {
+  "choice": null,
+  "reason": "The idiom 'آب از آب تکان نخوردن' means for nothing to happen, for things to remain completely calm and undisturbed despite a potentially disruptive event. None of the provided options share this exact meaning; Option 1 means stubbornness or refusal to budge, which is conceptually different."
+ },
+ "ret|persian->hindi|زنگوله به گردن گربه بستن|concept_644,concept_507,concept_621,concept_637,concept_547": {
+  "choice": 1,
+  "reason": "Option 1 has the exact same Persian idiom 'زنگوله به گردن گربه بستن' with the corresponding Hindi and English equivalents sharing the same meaning."
+ },
+ "ret|persian->english|آشپز که دو تا شد، آش یا شور است یا بینمک|concept_009,concept_482,concept_464,concept_654,concept_090": {
+  "choice": 1,
+  "reason": "Option 1 provides the exact Persian idiom 'آشپز که دو تا شد، آش یا شور است یا بینمک' along with its English equivalent 'Too many cooks spoil the broth' and Hindi equivalent, matching both the literal and figurative meaning of the user's idiom."
+ },
+ "ret|persian->english|به دست و پای کسی افتادن|concept_191,concept_632,concept_590,concept_165,concept_328": {
+  "choice": 4,
+  "reason": "Option 4 lists 'به دست و پای کسی افتادن' with the exact Persian meaning 'To ask for help in a very humble way', matching the user's idiom."
+ },
+ "ret|persian->english|خاکساری کردن|concept_497,concept_038,concept_220,concept_586,concept_042": {
+  "choice": null,
+  "reason": "None of the provided options share the meaning of the Persian idiom 'خاکساری کردن' (to show humility, to be modest/submissive)."
+ },
+ "ret|persian->english|روی غلتک افتادن|concept_632,concept_590,concept_416,concept_191,concept_620": {
+  "choice": null,
+  "reason": "The user's idiom 'روی غلتک افتادن' means for things to go smoothly or fall into a smooth routine, and none of the provided options share this meaning."
+ },
+ "ret|persian->english|سر و سامان گرفتن|concept_211,concept_055,concept_252,concept_071,concept_204": {
+  "choice": 3,
+  "reason": "Option 3 correctly matches the Persian idiom 'سر و سامان گرفتن' with the Hindi 'घर बसाना | परिवार बसाना' and English 'To settle down and raise a family', which accurately reflects its primary meaning of marrying and establishing a household."
+ },
+ "ret|persian->english|از جان مایه گذاشتن|concept_404,concept_585,concept_188,concept_240,concept_142": {
+  "choice": null,
+  "reason": "The idiom 'از جان مایه گذاشتن' means to put in maximum effort, sacrifice one's time, energy, or very being for a cause or task, whereas the provided options primarily deal with risking one's life, falling in love, loyalty, or steeling oneself for hardship, none of which precisely match this exact meaning."
+ },
+ "ret|persian->english|به یک جو نمیارزد|concept_225,concept_588,concept_631,concept_013,concept_208": {
+  "choice": 1,
+  "reason": "Option 1 contains the exact Persian idiom 'به یک جو نمیارزد' along with its semantic equivalents in Hindi and English, meaning to have no value or use."
+ },
+ "ret|persian->english|نمک‌به‌حلال|concept_321,concept_239,concept_044,concept_269,concept_439": {
+  "choice": 2,
+  "reason": "Option 2 contains the exact Persian idiom 'نمک‌به‌حلال' along with its direct Hindi ('नमक हलाल') and English ('Loyal to one's salt') equivalents, matching the meaning of being faithful and thankful to one's benefactor."
+ },
+ "ret|persian->english|پند و اندرز دادن|concept_309,concept_310,concept_487,concept_218,concept_164": {
+  "choice": 1,
+  "reason": "Option 1 directly matches the user's Persian idiom 'پند و اندرز دادن' which means 'to give advice'."
+ },
+ "ret|persian->english|بی‌شیله‌پیله|concept_469,concept_343,concept_577,concept_360,concept_623": {
+  "choice": null,
+  "reason": "The idiom 'بی‌شیله‌پیله' (Bishilepile) means innocent, straightforward, and without deceit, which does not match any of the provided options."
+ },
+ "ret|persian->english|سیاست به خرج دادن|concept_411,concept_298,concept_404,concept_585,concept_401": {
+  "choice": null,
+  "reason": "None of the provided options accurately match the meaning of the Persian idiom 'سیاست به خرج دادن', which generally means to act with diplomacy, tact, or political cunning."
+ },
+ "ret|persian->english|دوستی کردن|concept_355,concept_359,concept_384,concept_356,concept_183": {
+  "choice": 1,
+  "reason": "Option 1 has the exact Persian idiom 'دوستی کردن' with the matching English meaning of making friends, and a high similarity score of 0.95."
+ },
+ "ret|persian->english|خیانت کردن|concept_359,concept_231,concept_346,concept_373,concept_212": {
+  "choice": 1,
+  "reason": "Option 1 has the Persian idiom 'خیانت کردن' with the exact same meaning of betraying or breaking trust."
+ },
+ "ret|persian->english|از خود ندانستن|concept_545,concept_388,concept_546,concept_097,concept_150": {
+  "choice": null,
+  "reason": "The Persian idiom 'از خود ندانستن' (to not consider someone as one's own / to disown or distance oneself) does not match the meaning of any of the provided options."
+ },
+ "ret|persian->english|خودی ندانستن|concept_388,concept_545,concept_368,concept_546,concept_097": {
+  "choice": null,
+  "reason": "None of the provided options share the same meaning as the Persian idiom 'خودی ندانستن' (to not know oneself / lack of self-awareness)."
+ },
+ "ret|persian->english|آنچه عیان است چه حاجت به بیان است|concept_431,concept_098,concept_444,concept_536,concept_268": {
+  "choice": 1,
+  "reason": "Option 1 explicitly lists the exact Persian idiom 'آنچه عیان است چه حاجت به بیان است' along with its matching Hindi and English equivalents meaning a clear truth needs no explanation."
+ },
+ "ret|persian->english|آفتاب آمد دلیل آفتاب|concept_622,concept_467,concept_003,concept_624,concept_578": {
+  "choice": null,
+  "reason": "The idiom 'آفتاب آمد دلیل آفتاب' means that the evidence is so clear that no further proof is needed. None of the provided options share this meaning."
+ },
+ "ret|persian->english|مشک آن است که خود ببوید، نه آنکه عطار بگوید|concept_627,concept_655,concept_520,concept_088,concept_622": {
+  "choice": null,
+  "reason": "None of the provided options share the meaning of the user's Persian idiom 'مشک آن است که خود ببوید، نه آنکه عطار بگوید' (which means true worth or quality reveals itself and does not need to be advertised by someone else)."
+ },
+ "ret|persian->english|از هفت‌خوان رستم گذشتن|concept_399,concept_503,concept_160,concept_103,concept_297": {
+  "choice": null,
+  "reason": "The Persian idiom 'از هفت‌خوان رستم گذشتن' means to go through extremely difficult and arduous stages/trials to achieve something, which does not match the meanings provided in any of the options."
+ },
+ "ret|persian->english|دهانت بوی شیر میده|concept_276,concept_130,concept_254,concept_517,concept_550": {
+  "choice": 4,
+  "reason": "Option 4 includes the Persian idiom 'دهانت بوی شیر میده' with the matching English meaning 'to be still young and without experience' and Hindi equivalent 'दूध के दाँत न टूटना'."
+ },
+ "ret|persian->english|دستت درد نکند|concept_209,concept_575,concept_611,concept_174,concept_185": {
+  "choice": null,
+  "reason": "The user's idiom 'دستت درد نکند' translates to 'May your hands not ache' (an expression of gratitude, similar to 'Thank you'). None of the provided options share this meaning."
+ },
+ "ret|persian->english|طبل توخالی صدای بلند دارد|concept_527,concept_476,concept_234,concept_550,concept_087": {
+  "choice": 1,
+  "reason": "Option 1 has the exact same Persian idiom 'طبل توخالی صدای بلند دارد' and matches its meaning and equivalents in Hindi and English."
+ },
+ "ret|persian->english|تشنه‌ی خون کسی بودن|concept_166,concept_567,concept_453,concept_140,concept_122": {
+  "choice": 2,
+  "reason": "Option 2 explicitly lists the exact Persian idiom 'تشنه‌ی خون کسی بودن' along with its matching Hindi and English equivalents meaning to want to harm someone."
+ },
+ "ret|persian->english|آب از آب تکان نخوردن|concept_640,concept_588,concept_036,concept_622,concept_416": {
+  "choice": 2,
+  "reason": "The Persian idiom 'آب از آب تکان نخوردن' means for nothing to change or for things to remain completely undisturbed, closely corresponding in spirit to 'टस से मस न होना' (Not to budge an inch) in option 2."
+ },
+ "det|0.88|एकता में बल है|concept_006": {
+  "choice": 1,
+  "reason": "Option 1 explicitly lists the exact Hindi idiom 'एकता में बल है' and its equivalent English meaning 'Unity is strength'."
+ },
+ "det|0.88|दूध का दूध पानी का पानी|concept_022": {
+  "choice": 1,
+  "reason": "Option 1 accurately lists the Hindi idiom 'दूध का दूध पानी का पानी' along with its correct semantic equivalents in English and Persian and a similarity score of 1.00."
+ },
+ "det|0.88|नौ-दो ग्यारह होना|concept_024,concept_149": {
+  "choice": 1,
+  "reason": "Option 1 accurately matches the idiom 'नौ-दो ग्यारह होना' with equivalent English and Persian expressions meaning to run away quickly."
+ },
+ "det|0.88|गागर में सागर भरना|concept_063": {
+  "choice": 1,
+  "reason": "Option 1 accurately matches the Hindi idiom 'गागर में सागर भरना' with its equivalent meanings in English ('In a nutshell') and Persian, sharing the exact semantic meaning of expressing profound depth in few words."
+ },
+ "det|0.88|फूँक-फूँक कर पैर रखना|concept_078": {
+  "choice": 1,
+  "reason": "Option 1 has the exact same meaning, idiom matches in Hindi, English, and Persian with a similarity score of 1.00."
+ },
+ "det|0.88|अंधेर नगरी चौपट राजा|concept_088": {
+  "choice": 1,
+  "reason": "Option 1 accurately reflects the meaning of 'अंधेर नगरी चौपट राजा' (a chaotic place ruled by a foolish leader where injustice prevails), matching the provided English and Persian equivalents and high semantic similarity."
+ },
+ "det|0.88|आँखें बिछाना|concept_103": {
+  "choice": 1,
+  "reason": "Option 1 has the exact same meaning, matching Hindi 'आँखें बिछाना' with its equivalent English and Persian expressions for warmly and respectfully welcoming someone."
+ },
+ "det|0.88|दाँत पीसना|concept_121": {
+  "choice": 1,
+  "reason": "Option 1 has the exact same Hindi idiom 'दाँत पीसना' with matching translations and meaning in English and Persian."
+ },
+ "det|0.88|हाथ साफ़ होना|concept_134": {
+  "choice": 1,
+  "reason": "Option 1 correctly matches the Hindi idiom 'हाथ साफ़ होना' with its English equivalent 'To be light-fingered' (meaning to steal) and corresponding Persian expressions, with an exact semantic match."
+ },
+ "det|0.88|मुँह लटकाना|concept_175": {
+  "choice": 1,
+  "reason": "Option 1 accurately matches the Hindi idiom 'मुँह लटकाना' with its English equivalent 'To pull a long face' and Persian equivalents expressing sadness or displeasure with a similarity score of 1.00."
+ },
+ "det|0.88|Too many cooks spoil the broth|concept_009": {
+  "choice": 1,
+  "reason": "Option 1 explicitly lists 'Too many cooks spoil the broth' alongside its Hindi and Persian cultural equivalents that share the exact same meaning (too many people working on one task spoil it)."
+ },
+ "det|0.88|To call a spade a spade|concept_022,concept_274": {
+  "choice": 1,
+  "reason": "Option 1 explicitly lists 'To call a spade a spade' as the English equivalent for the idiom meaning 'To say clearly what is true and what is false', matching the user's idiom."
+ },
+ "det|0.88|To add lustre to something|concept_025": {
+  "choice": 1,
+  "reason": "Option 1 explicitly lists the idiom 'To add lustre to something' along with its equivalents in Hindi and Persian and defines the correct matching meaning."
+ },
+ "det|0.88|To get nowhere fast|concept_070": {
+  "choice": 1,
+  "reason": "Option 1 explicitly lists 'To get nowhere fast' with the meaning 'To make no progress despite effort' and a similarity of 1.00."
+ },
+ "det|0.88|To rule the roost|concept_071": {
+  "choice": 1,
+  "reason": "Option 1 explicitly lists 'To rule the roost' with the correct matching Hindi and Persian idioms and a similarity score of 1.00."
+ },
+ "det|0.88|To make the blood boil|concept_122": {
+  "choice": 1,
+  "reason": "Option 1 accurately lists the Hindi, English, and Persian equivalents and meanings corresponding to the idiom 'To make the blood boil'."
+ },
+ "det|0.88|To ward off the evil eye|concept_135": {
+  "choice": 1,
+  "reason": "Option 1 has the exact same meaning and directly matches the user's idiom 'To ward off the evil eye' with a similarity score of 1.00."
+ },
+ "det|0.88|Under the table|concept_137": {
+  "choice": 1,
+  "reason": "Option 1 explicitly lists 'Under the table' with the matching meaning of doing something secretly."
+ },
+ "det|0.88|To sweat blood over a task|concept_139": {
+  "choice": 1,
+  "reason": "Option 1 explicitly lists 'To sweat blood over a task' as having the exact same meaning as the user's idiom."
+ },
+ "det|0.88|To go all out|concept_215": {
+  "choice": 1,
+  "reason": "Option 1 has the exact same meaning as the user's idiom 'To go all out', supported by the equivalent Hindi and Persian idioms."
+ },
+ "det|0.88|آشپز که دو تا شد، آش یا شور است یا بینمک|concept_009": {
+  "choice": 1,
+  "reason": "Option 1 contains the exact Persian idiom provided by the user, along with its English and Hindi equivalents sharing the identical meaning of 'too many people working on one task spoil it'."
+ },
+ "det|0.88|سگ که پارس میکند گاز نمیگیرد|concept_014": {
+  "choice": 1,
+  "reason": "Option 1 contains the exact same Persian idiom and its direct equivalents in Hindi and English, all sharing the same meaning."
+ },
+ "det|0.88|سَره از ناسره جدا شدن|concept_022": {
+  "choice": 1,
+  "reason": "Option 1 explicitly includes the user's idiom 'سَره از ناسره جدا شدن' and has an exact semantic match with the meaning of separating the true from the false."
+ },
+ "det|0.88|مو را از ماست کشیدن|concept_053,concept_261": {
+  "choice": 1,
+  "reason": "Option 1 accurately lists the Persian idiom 'مو را از ماست کشیدن' with the correct meaning of examining details excessively (splitting hairs), whereas Option 2 misattributes the meaning to being stingy with money."
+ },
+ "det|0.88|دست‌درازی کردن|concept_134": {
+  "choice": null,
+  "reason": "The idiom 'دست‌درازی کردن' generally means to commit aggression, encroach upon, or grope/harass someone, whereas the provided option defines 'دست‌کجی کردن' / 'دست‌درازی کردن' in the context of stealing small things (kleptomania/light-fingered), which does not match the primary meaning of 'دست‌درازی کردن'."
+ },
+ "det|0.88|زیرزیرکی کاری کردن|concept_137": {
+  "choice": 1,
+  "reason": "Option 1 provides the exact Persian idiom 'زیرزیرکی کاری کردن' along with matching Hindi and English equivalents that share the exact meaning of doing something secretly."
+ },
+ "det|0.88|خاکساری کردن|concept_165": {
+  "choice": 1,
+  "reason": "Option 1 explicitly lists 'خاکساری کردن' and has the exact same meaning of being extremely humble or asking for help in a humble way."
+ },
+ "det|0.88|چشم کسی خون گرفتن|concept_180": {
+  "choice": 1,
+  "reason": "Option 1 explicitly lists the exact Persian idiom 'چشم کسی خون گرفتن' with its correct meaning of becoming extremely angry, matching the user's idiom."
+ },
+ "det|0.88|مهر کسی به دل افتادن|concept_187": {
+  "choice": 1,
+  "reason": "Option 1 explicitly includes the user's idiom 'مهر کسی به دل افتادن' and matches its exact meaning of feeling attached or falling in love/growing fond of someone."
+ },
+ "det|0.88|ولخرجی کردن|concept_202": {
+  "choice": 1,
+  "reason": "Option 1 has the exact same Persian idiom 'ولخرجی کردن' with matching meanings in Hindi, English, and Persian."
+ },
+ "ret|hindi->english|चोर-चोर मौसेरे भाई|concept_433,concept_021,concept_244,concept_007,concept_226": {
+  "choice": null,
+  "reason": "None of the provided options share the meaning of the idiom 'चोर-चोर मौसेरे भाई' (Birds of a feather flock together, or people of similar dishonest character are friends)."
+ },
+ "ret|hindi->english|बिल्ली के गले में घंटी बाँधना|concept_644,concept_478,concept_307,concept_614,concept_061": {
+  "choice": 1,
+  "reason": "Option 1 correctly matches the user's idiom 'बिल्ली के गले में घंटी बाँधना' with its equivalent in English ('To bell the cat') and Persian, sharing the same meaning."
+ },
+ "ret|hindi->persian|साथ छोड़ना|concept_307,concept_107,concept_202,concept_361,concept_318": {
+  "choice": 4,
+  "reason": "Option 4 correctly matches the Hindi idiom 'साथ छोड़ना' with its equivalent English idiom 'To leave someone high and dry' and Persian equivalent 'پشت کسی را خالی کردن', all meaning to abandon someone in need."
+ },
+ "ret|english->hindi|To go through a trial by fire|concept_059,concept_458,concept_018,concept_650,concept_584": {
+  "choice": 1,
+  "reason": "Option 1 directly matches the idiom 'To go through a trial by fire' with its exact equivalents across Hindi (अग्नि-परीक्षा), English, and Persian (آزمون آتش), sharing the same meaning of a difficult test of courage or truth."
+ },
+ "ret|english->persian|To give someone the cold shoulder|concept_050,concept_113,concept_115,concept_219,concept_111": {
+  "choice": null,
+  "reason": "None of the provided options share the meaning of 'To give someone the cold shoulder' (which means to intentionally ignore or be unfriendly to someone)."
+ },
+ "ret|english->persian|To take a dowry|concept_373,concept_257,concept_374,concept_255,concept_411": {
+  "choice": 1,
+  "reason": "Option 1 accurately matches the user's idiom 'To take a dowry' in Hindi (दहेज़ लेना), English, and Persian (شیربها گرفتن) with the correct corresponding meaning."
+ },
+ "ret|persian->hindi|دست‌کجی کردن|concept_219,concept_218,concept_328,concept_034,concept_556": {
+  "choice": null,
+  "reason": "The Persian idiom 'دست‌کجی کردن' (literally: to make the hand crooked) means to steal or pilfer, and none of the provided options share this meaning."
+ },
+ "ret|persian->hindi|مرهم روی زخم گذاشتن|concept_575,concept_043,concept_441,concept_066,concept_124": {
+  "choice": 1,
+  "reason": "Option 1 has the exact same Persian idiom 'مرهم روی زخم گذاشتن' with the corresponding Hindi and English translations and a high similarity score."
+ },
+ "ret|persian->english|همرنگ زمانه شدن|concept_425,concept_430,concept_035,concept_132,concept_652": {
+  "choice": 1,
+  "reason": "Option 1 has the exact same Persian idiom 'همرنگ زمانه شدن' with the matching meaning of adapting to the times."
+ }
+}
