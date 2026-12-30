@@ -8,8 +8,12 @@ from __future__ import annotations
 
 import difflib
 import html
+import json
+import os
 import random
 import re
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 import openpyxl
@@ -58,6 +62,27 @@ SENTIMENT_BADGE = {
     "neutral": "⚪ neutral",
 }
 
+# A meaning match must reach this cosine score (from the SIA method of the
+# LoResLM 2025 paper "Improving LLM Abilities in Idiomatic Translation").
+SIMILARITY_THRESHOLD = 0.7
+
+# Optional LLM for the SIA pick step and the LIA suggestion step.
+# Set one env var before you start the app:
+#   GEMINI_API_KEY   (free tier)  GEMINI_MODEL   default gemini-flash-latest
+#   DEEPSEEK_API_KEY (paid)       DEEPSEEK_MODEL default deepseek-flash
+LLM_PROVIDERS = {
+    "gemini": {
+        "env": "GEMINI_API_KEY",
+        "model_env": "GEMINI_MODEL",
+        "model": "gemini-flash-latest",
+    },
+    "deepseek": {
+        "env": "DEEPSEEK_API_KEY",
+        "model_env": "DEEPSEEK_MODEL",
+        "model": "deepseek-flash",
+    },
+}
+
 # Arabic letters that look the same as Persian letters.
 CHAR_FIX = str.maketrans(
     {"ي": "ی", "ك": "ک", "ة": "ه", "أ": "ا", "إ": "ا", "آ": "ا", "ؤ": "و", "ئ": "ی", "ى": "ی", "ۀ": "ه"}
@@ -85,8 +110,9 @@ def load_rows(path: str, mtime: float) -> list[dict]:
     wb = openpyxl.load_workbook(path, data_only=True)
     ws = wb["Sheet1"] if "Sheet1" in wb.sheetnames else wb.active
     rows = []
-    for excel_row, values in enumerate(ws.iter_rows(min_row=2, max_col=5, values_only=True), start=2):
+    for excel_row, values in enumerate(ws.iter_rows(min_row=2, max_col=10, values_only=True), start=2):
         vals = ["" if v is None else str(v).strip() for v in values]
+        vals += [""] * (10 - len(vals))
         if not any(vals[:3]):
             continue
         rows.append(
@@ -97,6 +123,9 @@ def load_rows(path: str, mtime: float) -> list[dict]:
                 "persian": vals[2],
                 "literal": vals[3],
                 "sentiment": vals[4].lower(),
+                "meaning_hi": vals[7],
+                "meaning_en": vals[8],
+                "meaning_fa": vals[9],
             }
         )
     return rows
@@ -157,7 +186,7 @@ def search(query: str, index: list[tuple[str, str, int]], rows: list[dict], limi
 
 
 def build_search_entries(rows: list[dict]) -> list[dict]:
-    """One entry for each idiom variant, plus one for each literal translation."""
+    """One entry for each idiom, literal translation and figurative meaning."""
     entries = []
     for i, row in enumerate(rows):
         for lang in ("hindi", "english", "persian"):
@@ -170,6 +199,9 @@ def build_search_entries(rows: list[dict]) -> list[dict]:
                     entries.append({"row_idx": i, "lang": lang.capitalize(), "kind": "idiom", "text": part})
         if row["literal"]:
             entries.append({"row_idx": i, "lang": "English", "kind": "literal", "text": row["literal"]})
+        for lang, key in (("Hindi", "meaning_hi"), ("English", "meaning_en"), ("Persian", "meaning_fa")):
+            if row[key]:
+                entries.append({"row_idx": i, "lang": lang, "kind": "meaning", "text": row[key]})
     return entries
 
 
@@ -215,7 +247,7 @@ def load_semantic_index(path: str, mtime: float, model_key: str) -> dict | None:
 
 
 def meaning_search(query: str, semantic: dict | None, limit: int = 5) -> list[dict]:
-    """Find rows by cosine similarity between meaning vectors."""
+    """Find rows by cosine similarity. Keep only scores at or above the threshold."""
     if not semantic:
         return []
     import numpy as np
@@ -226,6 +258,9 @@ def meaning_search(query: str, semantic: dict | None, limit: int = 5) -> list[di
     hits = []
     seen = set()
     for i in order:
+        score = float(scores[i])
+        if score < SIMILARITY_THRESHOLD:
+            break
         entry = semantic["entries"][int(i)]
         if entry["row_idx"] in seen:
             continue
@@ -234,13 +269,129 @@ def meaning_search(query: str, semantic: dict | None, limit: int = 5) -> list[di
             {
                 "row_idx": entry["row_idx"],
                 "lang": entry["lang"],
+                "matched": entry["kind"],
                 "kind": "meaning",
-                "score": float(scores[i]),
+                "score": score,
             }
         )
         if len(hits) == limit:
             break
     return hits
+
+
+def llm_config() -> dict | None:
+    """Return the LLM settings from the env vars, or None if no key is set."""
+    for provider, spec in LLM_PROVIDERS.items():
+        key = os.environ.get(spec["env"], "").strip()
+        if key:
+            model = os.environ.get(spec["model_env"], "").strip() or spec["model"]
+            return {"provider": provider, "key": key, "model": model}
+    return None
+
+
+def _post_json(url: str, headers: dict, payload: dict, timeout: int = 40) -> dict | None:
+    """Send one JSON POST request. Return the JSON reply, or None on any error."""
+    request = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json", **headers},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except Exception:
+        return None
+
+
+def call_llm(prompt: str, config: dict) -> str | None:
+    """Send one prompt to Gemini or DeepSeek. Return the reply text, or None."""
+    if config["provider"] == "gemini":
+        model = urllib.parse.quote(config["model"], safe="")
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        payload = {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.0},
+        }
+        data = _post_json(url, {"x-goog-api-key": config["key"]}, payload)
+        try:
+            parts = data["candidates"][0]["content"]["parts"]
+            return "".join(part.get("text", "") for part in parts).strip()
+        except Exception:
+            return None
+
+    # DeepSeek uses the OpenAI chat format.
+    url = "https://api.deepseek.com/chat/completions"
+    payload = {
+        "model": config["model"],
+        "messages": [{"role": "user", "content": prompt}],
+        "temperature": 0.0,
+        "stream": False,
+    }
+    data = _post_json(url, {"Authorization": "Bearer " + config["key"]}, payload)
+    try:
+        return data["choices"][0]["message"]["content"].strip()
+    except Exception:
+        return None
+
+
+def parse_json_reply(text: str | None) -> dict | None:
+    """Find the first JSON object in a model reply."""
+    if not text:
+        return None
+    start, end = text.find("{"), text.rfind("}")
+    if start == -1 or end <= start:
+        return None
+    try:
+        data = json.loads(text[start : end + 1])
+    except Exception:
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def llm_pick(query: str, candidates: list[tuple[dict, float]], config: dict) -> dict | None:
+    """SIA step: ask the LLM to pick the best option, or choose null for none."""
+    lines = []
+    for n, (row, score) in enumerate(candidates, start=1):
+        lines.append(
+            f"{n}. Hindi: {row['hindi']} | English: {row['english']} | Persian: {row['persian']} "
+            f"| English meaning: {row['meaning_en']} | similarity: {score:.2f}"
+        )
+    prompt = (
+        "You are a linguistic researcher on Hindi, English and Persian idioms. "
+        "Choose the option that has the same meaning as the user's idiom. "
+        "If none of the options has the same meaning, choose null. Do not guess.\n"
+        f"User's idiom: '{query}'\n"
+        "Options:\n" + "\n".join(lines) + "\n"
+        'Answer with JSON only: {"choice": <option number or null>, "reason": "<short reason>"}'
+    )
+    data = parse_json_reply(call_llm(prompt, config))
+    if data is None:
+        return None
+    choice = data.get("choice")
+    if isinstance(choice, str) and choice.strip().isdigit():
+        choice = int(choice.strip())
+    if not isinstance(choice, int) or isinstance(choice, bool) or not (1 <= choice <= len(candidates)):
+        choice = None
+    return {"choice": choice, "reason": str(data.get("reason") or "").strip()}
+
+
+def llm_suggest(query: str, config: dict) -> dict | None:
+    """LIA step: ask the LLM for idioms with the same meaning (not in the dataset)."""
+    prompt = (
+        "You are a linguistic researcher on Hindi, English and Persian idioms. "
+        f"User's idiom: '{query}'. It can be in Hindi, English, Persian or Roman letters. "
+        "Give the idiom with the same meaning in Hindi, English and Persian. "
+        "If you do not know an idiom in one language, leave that field empty. Do not guess.\n"
+        'Answer with JSON only: {"hindi": "...", "english": "...", "persian": "...", "meaning": "short English meaning"}'
+    )
+    data = parse_json_reply(call_llm(prompt, config))
+    if data is None:
+        return None
+    out = {key: str(data.get(key) or "").strip() for key in ("hindi", "english", "persian", "meaning")}
+    if not any(out[key] for key in ("hindi", "english", "persian")):
+        return None
+    return out
 
 
 def esc(text: str) -> str:
@@ -283,6 +434,13 @@ def show_card(row: dict, lang: str | None = None, kind: str | None = None, score
             text_block("English", row["english"])
         with cols[2]:
             text_block("Persian", row["persian"], rtl=True)
+        meanings = (row.get("meaning_hi", ""), row.get("meaning_en", ""), row.get("meaning_fa", ""))
+        if any(meanings):
+            st.divider()
+            mcols = st.columns(3)
+            for col, label, text, rtl in zip(mcols, LANGS, meanings, (False, False, True)):
+                with col:
+                    text_block(f"{label} meaning", text, rtl=rtl)
         st.divider()
         c1, c2 = st.columns([3, 1])
         with c1:
@@ -293,6 +451,21 @@ def show_card(row: dict, lang: str | None = None, kind: str | None = None, score
         missing = [name for name in LANGS if not row[FIELD[name]]]
         note = f" · No {', '.join(missing)} yet" if missing else ""
         st.caption(f"{DATA_FILE.name} · Excel row {row['excel_row']}{note}")
+
+
+def show_suggestion(suggestion: dict, model: str) -> None:
+    """Show an idiom pair from the LLM, clearly marked as not checked."""
+    with st.container(border=True):
+        st.caption(f"Suggested by {model} · not in the dataset · check before you trust it")
+        cols = st.columns(3)
+        with cols[0]:
+            text_block("Hindi", suggestion["hindi"])
+        with cols[1]:
+            text_block("English", suggestion["english"])
+        with cols[2]:
+            text_block("Persian", suggestion["persian"], rtl=True)
+        if suggestion.get("meaning"):
+            st.markdown(f"**Meaning:** {esc(suggestion['meaning'])}")
 
 
 def random_idiom(rows: list[dict]) -> str:
@@ -408,6 +581,7 @@ def main() -> None:
 
         st.caption("Examples: बंदर क्या जाने अदरक का स्वाद · To cast pearls before swine · بهر خران چه کاه برند چه زعفران")
 
+        llm = llm_config()
         if query.strip():
             text_hits = search(query, index, rows)
             meaning_hits = meaning_search(query, semantic)
@@ -418,19 +592,60 @@ def main() -> None:
                 first = exact_hits[0]
                 first_row = first["row"]["excel_row"]
                 show_card(first["row"], first["lang"], "exact")
-            elif meaning_hits:
-                first = meaning_hits[0]
-                first["row"] = rows[first["row_idx"]]
-                first_row = first["row"]["excel_row"]
-                st.info("No exact match. Showing the closest match by meaning.")
-                show_card(first["row"], first["lang"], "meaning", first["score"])
-            elif text_hits:
-                first = text_hits[0]
-                first_row = first["row"]["excel_row"]
-                st.info("No exact match. Showing the closest matches.")
-                show_card(first["row"], first["lang"], first["kind"])
             else:
-                st.warning("No idiom found. Check the spelling, or try another language. Use Hindi, English or Persian script, not Roman letters.")
+                # Step 1 of SIA: options at or above the similarity threshold.
+                candidates = [(rows[h["row_idx"]], h["score"], h["lang"]) for h in meaning_hits]
+                pick = None
+                llm_failed = False
+                model_said_none = False
+
+                if candidates and llm:
+                    with st.spinner("Asking the model to check the closest meanings..."):
+                        result = llm_pick(query, [(row, score) for row, score, _lang in candidates], llm)
+                    if result is None:
+                        llm_failed = True
+                    elif result["choice"] is None:
+                        model_said_none = True
+                    else:
+                        row, score, lang = candidates[result["choice"] - 1]
+                        pick = (row, score, lang, result["reason"])
+
+                if pick is not None:
+                    row, score, lang, reason = pick
+                    first_row = row["excel_row"]
+                    show_card(row, lang, "meaning", score)
+                    note = f"Picked by {llm['provider']} ({llm['model']})."
+                    st.caption(f"{note} {reason}".strip())
+                elif candidates and (not llm or llm_failed):
+                    row, score, lang = candidates[0]
+                    first_row = row["excel_row"]
+                    hint = (
+                        "The model check failed. "
+                        if llm_failed
+                        else "Set `GEMINI_API_KEY` or `DEEPSEEK_API_KEY` to let a model check the match. "
+                    )
+                    st.info("No exact match. Showing the closest match by meaning. " + hint)
+                    show_card(row, lang, "meaning", score)
+                elif model_said_none:
+                    st.warning("The model says none of the closest meanings matches this idiom.")
+
+                if first_row is None:
+                    if text_hits:
+                        first = text_hits[0]
+                        first_row = first["row"]["excel_row"]
+                        st.info("No exact match. Showing the closest matches.")
+                        show_card(first["row"], first["lang"], first["kind"])
+                    elif llm:
+                        # Step 2 of the paper: LIA. Ask the model from its training.
+                        with st.spinner("Asking the model for idioms with this meaning..."):
+                            suggestion = llm_suggest(query, llm)
+                        if suggestion:
+                            st.info("This idiom is not in the dataset. Showing a model suggestion.")
+                            show_suggestion(suggestion, f"{llm['provider']} ({llm['model']})")
+                        else:
+                            st.warning("No idiom found, and the model has no suggestion. Check the spelling or try another language.")
+                    else:
+                        st.warning("No idiom found. Check the spelling, or try another language. Use Hindi, English or Persian script, not Roman letters.")
 
             if first_row is not None:
                 others = []
@@ -453,7 +668,9 @@ def main() -> None:
         else:
             if semantic:
                 st.caption(
-                    "The search tries exact text first, then finds the closest meaning with cosine similarity. "
+                    "The search tries exact text first, then finds the closest meaning with cosine similarity "
+                    f"(score at least {SIMILARITY_THRESHOLD}). "
+                    "With an LLM key, the model checks the top matches and can suggest an idiom when the dataset has none. "
                     "Part-text and spelling matches stay as a backup."
                 )
             else:
@@ -537,6 +754,10 @@ def main() -> None:
             st.caption("Meaning search is off.")
         else:
             st.caption(f"Meaning search is on: `{MODELS[model_key]['name']}`.")
+        if llm:
+            st.caption(f"Model check is on: {llm['provider']} `{llm['model']}`.")
+        else:
+            st.caption("Model check is off. Set `GEMINI_API_KEY` or `DEEPSEEK_API_KEY` to turn it on.")
 
 
 if __name__ == "__main__":
