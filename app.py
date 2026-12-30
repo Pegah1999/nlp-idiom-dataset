@@ -68,13 +68,13 @@ SIMILARITY_THRESHOLD = 0.7
 
 # Optional LLM for the SIA pick step and the LIA suggestion step.
 # Set one env var before you start the app:
-#   GEMINI_API_KEY   (free tier)  GEMINI_MODEL   default gemini-flash-latest
+#   GEMINI_API_KEY   (free tier)  GEMINI_MODEL   default gemini-flash-lite-latest
 #   DEEPSEEK_API_KEY (paid)       DEEPSEEK_MODEL default deepseek-flash
 LLM_PROVIDERS = {
     "gemini": {
         "env": "GEMINI_API_KEY",
         "model_env": "GEMINI_MODEL",
-        "model": "gemini-flash-latest",
+        "model": "gemini-flash-lite-latest",
     },
     "deepseek": {
         "env": "DEEPSEEK_API_KEY",
@@ -279,8 +279,25 @@ def meaning_search(query: str, semantic: dict | None, limit: int = 5) -> list[di
     return hits
 
 
+def load_env_file() -> None:
+    """Read KEY=VALUE lines from .env next to app.py. Real env vars win."""
+    path = HERE / ".env"
+    if not path.exists():
+        return
+    try:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+    except Exception:
+        pass
+
+
 def llm_config() -> dict | None:
     """Return the LLM settings from the env vars, or None if no key is set."""
+    load_env_file()
     for provider, spec in LLM_PROVIDERS.items():
         key = os.environ.get(spec["env"], "").strip()
         if key:
