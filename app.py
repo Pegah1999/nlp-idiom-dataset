@@ -292,7 +292,7 @@ def show_card(row: dict, lang: str | None = None, kind: str | None = None, score
             st.markdown(f"**Sentiment:** {badge}")
         missing = [name for name in LANGS if not row[FIELD[name]]]
         note = f" · No {', '.join(missing)} yet" if missing else ""
-        st.caption(f"Dataset_v4.xlsx · Excel row {row['excel_row']}{note}")
+        st.caption(f"{DATA_FILE.name} · Excel row {row['excel_row']}{note}")
 
 
 def random_idiom(rows: list[dict]) -> str:
