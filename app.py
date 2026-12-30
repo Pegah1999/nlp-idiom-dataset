@@ -20,7 +20,7 @@ import openpyxl
 import streamlit as st
 
 HERE = Path(__file__).resolve().parent
-DATA_FILE = HERE / "Dataset_v9.xlsx"
+DATA_FILE = HERE / "Dataset_v14.xlsx"
 FINETUNED_DIR = Path("/content/drive/MyDrive/idiom_finetune")
 
 # The three models of the project. "passage_prefix" is added to each stored
@@ -34,6 +34,15 @@ MODELS = {
         "query_prefix": "query: ",
         "passage_prefix": "passage: ",
         "folders": (),
+    },
+    "e5-small (fine-tuned)": {
+        "name": "intfloat/multilingual-e5-small",
+        "query_prefix": "query: ",
+        "passage_prefix": "query: ",
+        "folders": (
+            HERE / "models" / "multilingual-e5-small-finetuned",
+            FINETUNED_DIR / "multilingual-e5-small-finetuned",
+        ),
     },
     "e5-base (fine-tuned)": {
         "name": "intfloat/multilingual-e5-base",
@@ -82,6 +91,15 @@ LLM_PROVIDERS = {
         "model": "deepseek-flash",
     },
 }
+
+# How each LLM provider is named on the screen.
+LLM_LABELS = {"gemini": "Gemini", "deepseek": "DeepSeek"}
+
+
+def llm_label(config: dict) -> str:
+    """Name the LLM and its model for the screen, e.g. 'Gemini (gemini-flash-lite-latest)'."""
+    name = LLM_LABELS.get(config["provider"], config["provider"].title())
+    return f"{name} ({config['model']})"
 
 # Arabic letters that look the same as Persian letters.
 CHAR_FIX = str.maketrans(
@@ -435,14 +453,14 @@ def show_card(row: dict, lang: str | None = None, kind: str | None = None, score
     with st.container(border=True):
         if lang:
             label = {
-                "exact": "exact match",
-                "close": "close match",
-                "fuzzy": "closest match",
-                "meaning": "meaning match",
+                "exact": "exact text match from the dataset",
+                "close": "part-text match from the dataset",
+                "fuzzy": "spelling match from the dataset",
+                "meaning": "dataset match",
             }.get(kind or "", "")
             caption = f"Matched in {lang} · {label}"
             if score is not None:
-                caption += f" · similarity {score:.2f}"
+                caption += f" · cosine similarity {score:.2f}"
             st.caption(caption)
         cols = st.columns(3)
         with cols[0]:
@@ -631,20 +649,23 @@ def main() -> None:
                     row, score, lang, reason = pick
                     first_row = row["excel_row"]
                     show_card(row, lang, "meaning", score)
-                    note = f"Picked by {llm['provider']} ({llm['model']})."
+                    note = f"Checked by {llm_label(llm)}: it picked this dataset match (cosine similarity {score:.2f})."
                     st.caption(f"{note} {reason}".strip())
                 elif candidates and (not llm or llm_failed):
                     row, score, lang = candidates[0]
                     first_row = row["excel_row"]
                     hint = (
-                        "The model check failed. "
+                        f"The {llm_label(llm)} check failed. "
                         if llm_failed
-                        else "Set `GEMINI_API_KEY` or `DEEPSEEK_API_KEY` to let a model check the match. "
+                        else "Gemini check is off. Set `GEMINI_API_KEY` (or `DEEPSEEK_API_KEY`) to let Gemini check the match. "
                     )
-                    st.info("No exact match. Showing the closest match by meaning. " + hint)
+                    st.info("No exact match. Showing the closest match from the dataset by cosine similarity. " + hint)
                     show_card(row, lang, "meaning", score)
                 elif model_said_none:
-                    st.warning("The model says none of the closest meanings matches this idiom.")
+                    st.warning(
+                        f"Checked by {llm_label(llm)}: none of the dataset matches at cosine similarity "
+                        f"{SIMILARITY_THRESHOLD} or more has the same meaning."
+                    )
 
                 if first_row is None:
                     if text_hits:
@@ -657,8 +678,11 @@ def main() -> None:
                         with st.spinner("Asking the model for idioms with this meaning..."):
                             suggestion = llm_suggest(query, llm)
                         if suggestion:
-                            st.info("This idiom is not in the dataset. Showing a model suggestion.")
-                            show_suggestion(suggestion, f"{llm['provider']} ({llm['model']})")
+                            st.info(
+                                f"No dataset match at cosine similarity {SIMILARITY_THRESHOLD} or more. "
+                                f"Showing a suggestion from {llm_label(llm)}."
+                            )
+                            show_suggestion(suggestion, llm_label(llm))
                         else:
                             st.warning("No idiom found, and the model has no suggestion. Check the spelling or try another language.")
                     else:
@@ -684,11 +708,18 @@ def main() -> None:
                             show_card(row, lang, kind, score)
         else:
             if semantic:
+                if llm:
+                    check = f"{llm_label(llm)} check is on: it checks the top dataset matches and can suggest an idiom when the dataset has none. "
+                else:
+                    check = (
+                        "Gemini check is off. Set `GEMINI_API_KEY` to let Gemini check the top matches "
+                        "and suggest an idiom when the dataset has none. "
+                    )
                 st.caption(
-                    "The search tries exact text first, then finds the closest meaning with cosine similarity "
+                    "The search tries exact text first, then finds the closest meaning in the dataset by cosine similarity "
                     f"(score at least {SIMILARITY_THRESHOLD}). "
-                    "With an LLM key, the model checks the top matches and can suggest an idiom when the dataset has none. "
-                    "Part-text and spelling matches stay as a backup."
+                    + check
+                    + "Part-text and spelling matches stay as a backup."
                 )
             else:
                 st.caption("The match works in three steps: exact text, part of the text, then spelling similarity.")
@@ -772,9 +803,10 @@ def main() -> None:
         else:
             st.caption(f"Meaning search is on: `{MODELS[model_key]['name']}`.")
         if llm:
-            st.caption(f"Model check is on: {llm['provider']} `{llm['model']}`.")
+            name = LLM_LABELS.get(llm["provider"], llm["provider"].title())
+            st.caption(f"{name} check is on: `{llm['model']}`.")
         else:
-            st.caption("Model check is off. Set `GEMINI_API_KEY` or `DEEPSEEK_API_KEY` to turn it on.")
+            st.caption("Gemini check is off. Set `GEMINI_API_KEY` (or `DEEPSEEK_API_KEY`) to turn it on.")
 
 
 if __name__ == "__main__":
