@@ -4,9 +4,9 @@
 Run from the project folder:
     python3 validate_dataset.py
 
-By default this checks Dataset_v9.xlsx and Dataset_v9.json.
+By default this checks Dataset_v13.xlsx and Dataset_v13.json.
 You can also name the files:
-    python3 validate_dataset.py Dataset_v9.xlsx Dataset_v9.json
+    python3 validate_dataset.py Dataset_v13.xlsx Dataset_v13.json
 
 Exit code 0 means no errors. Exit code 1 means at least one rule failed.
 """
@@ -23,7 +23,7 @@ from pathlib import Path
 from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_FILES = (ROOT / "Dataset_v9.xlsx", ROOT / "Dataset_v9.json")
+DEFAULT_FILES = (ROOT / "Dataset_v13.xlsx", ROOT / "Dataset_v13.json")
 
 SHEET = "Sheet1"
 COLUMNS = (
