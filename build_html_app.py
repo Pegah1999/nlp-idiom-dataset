@@ -127,7 +127,7 @@ details.expander summary{cursor:pointer;font-weight:600;font-size:.95rem}
       <option>e5-base (fine-tuned)</option>
       <option>LaBSE (fine-tuned)</option>
     </select>
-    <div class="note">This is a static copy of the app. It has no Python and no model, so the meaning search with the selected model runs only in the Streamlit app (<code>app.py</code>). The exact, close and spelling match below work here.</div>
+    <div class="note">This is a static copy of the app. It has no Python, no meaning model and no Gemini, so the meaning search, the explanation step and the Gemini suggestion run only in the Streamlit app (<code>app.py</code>). The exact, close and spelling match below work here.</div>
 
     <div class="row">
       <input type="text" id="query" placeholder="Type an idiom in Hindi, English or Persian script" autocomplete="off">
@@ -295,16 +295,39 @@ function card(row, lang, kind, score) {
 const queryInput = document.getElementById("query");
 const resultBox = document.getElementById("result");
 
+/* Explanation step: same screen as app.py, but the search with the model runs only there. */
+let explainOpen = false;
+let explainText = "";
+
+function explainWords(text) {
+  const t = String(text || "").trim();
+  return t ? t.split(/\s+/).length : 0;
+}
+
+function updateExplainMsg() {
+  const box = document.getElementById("explain-msg");
+  if (!box) return;
+  const words = explainWords(explainText);
+  if (words > 50) {
+    box.innerHTML = `<div class="box err">The explanation is too long. Use 50 words or less.</div>`;
+  } else if (words > 0) {
+    box.innerHTML = `<div class="box info">In the Streamlit app the meaning model searches the dataset again with this explanation. Gemini answers only if the dataset still has no match. This static copy has no model, so the search does not run here.</div>`;
+  } else {
+    box.innerHTML = "";
+  }
+}
+
 function renderLookup() {
   const query = queryInput.value;
   if (!query.trim()) {
-    resultBox.innerHTML = `<p class="caption">The search tries exact text first, then part of the text, then spelling similarity. Meaning search runs only in the Streamlit app.</p>`;
+    resultBox.innerHTML = `<p class="caption">The search tries exact text first, then part of the text, then spelling similarity. Meaning search, the explanation step and Gemini run only in the Streamlit app.</p>`;
     return;
   }
   const textHits = search(query);
   const exactHits = textHits.filter(h => h.kind === "exact");
   let html = "";
   let firstRow = null;
+  let askExplain = false;
   if (exactHits.length) {
     const first = exactHits[0];
     firstRow = ROWS[first.row_idx].excel_row;
@@ -314,8 +337,16 @@ function renderLookup() {
     firstRow = ROWS[first.row_idx].excel_row;
     html += `<div class="box info">No exact match. Showing the closest matches.</div>`;
     html += card(ROWS[first.row_idx], first.lang, first.kind, null);
+    html += `<button type="button" class="btn" id="explain-btn">Wrong answer? Add an explanation</button>`;
+    askExplain = explainOpen;
   } else {
-    html += `<div class="box warn">No idiom found. Check the spelling, or try another language. Use Hindi, English or Persian script, not Roman letters.</div>`;
+    html += `<div class="box info">No dataset match found here. In the Streamlit app the meaning model searches next.</div>`;
+    askExplain = true;
+  }
+  if (askExplain) {
+    html += `<label class="field" for="explain" style="margin-top:.75rem">Explain the idiom (50 words or less)</label>`
+      + `<input type="text" id="explain" placeholder="Write the meaning of the idiom in one short sentence" autocomplete="off" value="${esc(explainText)}">`
+      + `<div id="explain-msg"></div>`;
   }
   if (firstRow !== null) {
     const seen = new Set([firstRow]);
@@ -332,6 +363,7 @@ function renderLookup() {
     }
   }
   resultBox.innerHTML = html;
+  updateExplainMsg();
 }
 
 function randomIdiom() {
@@ -342,9 +374,31 @@ function randomIdiom() {
   return variants.length ? variants[0] : "";
 }
 
-queryInput.addEventListener("input", renderLookup);
+resultBox.addEventListener("click", event => {
+  if (event.target.id === "explain-btn") {
+    explainOpen = true;
+    renderLookup();
+    const input = document.getElementById("explain");
+    if (input) input.focus();
+  }
+});
+
+resultBox.addEventListener("input", event => {
+  if (event.target.id === "explain") {
+    explainText = event.target.value;
+    updateExplainMsg();
+  }
+});
+
+queryInput.addEventListener("input", () => {
+  explainOpen = false;
+  explainText = "";
+  renderLookup();
+});
 document.getElementById("random").addEventListener("click", () => {
   queryInput.value = randomIdiom();
+  explainOpen = false;
+  explainText = "";
   renderLookup();
 });
 

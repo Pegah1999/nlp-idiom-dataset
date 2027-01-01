@@ -617,76 +617,123 @@ def main() -> None:
         st.caption("Examples: बंदर क्या जाने अदरक का स्वाद · To cast pearls before swine · بهر خران چه کاه برند چه زعفران")
 
         llm = llm_config()
+
+        def dataset_lookup(text: str) -> dict:
+            """Search the dataset by meaning. Return the best row at the threshold, or None."""
+            hits = meaning_search(text, semantic)
+            if not hits:
+                return {"hits": hits, "row": None}
+            first = hits[0]
+            row = rows[first["row_idx"]]
+            return {"hits": hits, "row": row, "score": first["score"], "lang": first["lang"]}
+
         if query.strip():
+            query_clean = query.strip()
             text_hits = search(query, index, rows)
-            meaning_hits = meaning_search(query, semantic)
             exact_hits = [h for h in text_hits if h["kind"] == "exact"]
 
             first_row = None
+            meaning_hits = []
+            explanation_used = False
+
+            # A new idiom starts with an empty explanation box and button off.
+            if st.session_state.get("explain_for") != query_clean:
+                st.session_state["explain_for"] = query_clean
+                st.session_state["explain_text"] = ""
+                st.session_state["explain_open"] = False
+
             if exact_hits:
                 first = exact_hits[0]
                 first_row = first["row"]["excel_row"]
                 show_card(first["row"], first["lang"], "exact")
             else:
-                # Step 1 of SIA: options at or above the similarity threshold.
-                candidates = [(rows[h["row_idx"]], h["score"], h["lang"]) for h in meaning_hits]
-                pick = None
-                llm_failed = False
-                model_said_none = False
+                found = dataset_lookup(query_clean)
+                meaning_hits = found["hits"]
 
-                if candidates and llm:
-                    with st.spinner("Asking the model to check the closest meanings..."):
-                        result = llm_pick(query, [(row, score) for row, score, _lang in candidates], llm)
-                    if result is None:
-                        llm_failed = True
-                    elif result["choice"] is None:
-                        model_said_none = True
-                    else:
-                        row, score, lang = candidates[result["choice"] - 1]
-                        pick = (row, score, lang, result["reason"])
-
-                if pick is not None:
-                    row, score, lang, reason = pick
+                if found["row"] is not None:
+                    row, score, lang = found["row"], found["score"], found["lang"]
                     first_row = row["excel_row"]
+                    st.info("No exact match. Showing the closest match from the dataset by cosine similarity.")
                     show_card(row, lang, "meaning", score)
-                    note = f"Checked by {llm_label(llm)}: it picked this dataset match (cosine similarity {score:.2f})."
-                    st.caption(f"{note} {reason}".strip())
-                elif candidates and (not llm or llm_failed):
-                    row, score, lang = candidates[0]
-                    first_row = row["excel_row"]
-                    hint = (
-                        f"The {llm_label(llm)} check failed. "
-                        if llm_failed
-                        else "Gemini check is off. Set `GEMINI_API_KEY` (or `DEEPSEEK_API_KEY`) to let Gemini check the match. "
-                    )
-                    st.info("No exact match. Showing the closest match from the dataset by cosine similarity. " + hint)
-                    show_card(row, lang, "meaning", score)
-                elif model_said_none:
-                    st.warning(
-                        f"Checked by {llm_label(llm)}: none of the dataset matches at cosine similarity "
-                        f"{SIMILARITY_THRESHOLD} or more has the same meaning."
-                    )
+                    if st.button("Wrong answer? Add an explanation", key="wrong_answer_btn"):
+                        st.session_state["explain_open"] = True
+                        st.rerun()
 
-                if first_row is None:
+                # Ask for an explanation when nothing matched, or when the user says the match is wrong.
+                ask_explain = found["row"] is None or st.session_state.get("explain_open")
+                if ask_explain:
+                    explanation = st.text_input(
+                        "Explain the idiom (50 words or less)",
+                        key="explain_text",
+                        placeholder="Write the meaning of the idiom in one short sentence",
+                    )
+                    comments = explanation.strip()
+                    if comments and len(comments.split()) > 50:
+                        st.error("The explanation is too long. Use 50 words or less.")
+                        comments = ""
+
+                    if comments:
+                        explanation_used = True
+                        with st.spinner("Searching the dataset again with your explanation..."):
+                            again = dataset_lookup(comments)
+                        if again["row"] is not None:
+                            arow, ascore, alang = again["row"], again["score"], again["lang"]
+                            if first_row is None:
+                                meaning_hits = again["hits"]
+                                first_row = arow["excel_row"]
+                                st.info(
+                                    "No exact match. Showing the closest match from the dataset "
+                                    "by cosine similarity for your explanation."
+                                )
+                                show_card(arow, alang, "meaning", ascore)
+                            elif arow["excel_row"] != first_row:
+                                st.info("Found another dataset match with your explanation:")
+                                show_card(arow, alang, "meaning", ascore)
+                            else:
+                                st.info("With your explanation, the model found the same match as above.")
+                        elif first_row is None:
+                            st.warning(
+                                f"No dataset match for your explanation at cosine similarity "
+                                f"{SIMILARITY_THRESHOLD} or more."
+                            )
+                        else:
+                            st.warning(
+                                f"No other dataset match for your explanation at cosine similarity "
+                                f"{SIMILARITY_THRESHOLD} or more. The match above is still the closest."
+                            )
+                    elif first_row is None:
+                        st.info(
+                            f"No dataset match at cosine similarity {SIMILARITY_THRESHOLD} or more. "
+                            "Add a short explanation of the idiom (50 words or less). "
+                            "The model will search the dataset again with it."
+                        )
+
+                # Last step: close text matches, then a Gemini suggestion (only when nothing matched).
+                if first_row is None and explanation_used:
                     if text_hits:
                         first = text_hits[0]
                         first_row = first["row"]["excel_row"]
-                        st.info("No exact match. Showing the closest matches.")
+                        st.info("No meaning match. Showing the closest matches by text.")
                         show_card(first["row"], first["lang"], first["kind"])
                     elif llm:
-                        # Step 2 of the paper: LIA. Ask the model from its training.
                         with st.spinner("Asking the model for idioms with this meaning..."):
-                            suggestion = llm_suggest(query, llm)
+                            suggestion = llm_suggest(f"{query_clean} (meaning: {comments})", llm)
                         if suggestion:
                             st.info(
-                                f"No dataset match at cosine similarity {SIMILARITY_THRESHOLD} or more. "
-                                f"Showing a suggestion from {llm_label(llm)}."
+                                f"No dataset match at cosine similarity {SIMILARITY_THRESHOLD} or more, "
+                                f"even with your explanation. Showing a suggestion from {llm_label(llm)}."
                             )
                             show_suggestion(suggestion, llm_label(llm))
                         else:
-                            st.warning("No idiom found, and the model has no suggestion. Check the spelling or try another language.")
+                            st.warning(
+                                "No idiom found, and the model has no suggestion. "
+                                "Check the spelling or try another language."
+                            )
                     else:
-                        st.warning("No idiom found. Check the spelling, or try another language. Use Hindi, English or Persian script, not Roman letters.")
+                        st.warning(
+                            "No idiom found. Check the spelling, or try another language. "
+                            "Use Hindi, English or Persian script, not Roman letters."
+                        )
 
             if first_row is not None:
                 others = []
@@ -709,15 +756,19 @@ def main() -> None:
         else:
             if semantic:
                 if llm:
-                    check = f"{llm_label(llm)} check is on: it checks the top dataset matches and can suggest an idiom when the dataset has none. "
+                    check = (
+                        f"{llm_label(llm)} is used only as a last step: it suggests an idiom when the dataset "
+                        "has no match, even after an explanation. "
+                    )
                 else:
                     check = (
-                        "Gemini check is off. Set `GEMINI_API_KEY` to let Gemini check the top matches "
-                        "and suggest an idiom when the dataset has none. "
+                        "Gemini is off. Set `GEMINI_API_KEY` to let Gemini suggest an idiom when the "
+                        "dataset has no match. "
                     )
                 st.caption(
                     "The search tries exact text first, then finds the closest meaning in the dataset by cosine similarity "
-                    f"(score at least {SIMILARITY_THRESHOLD}). "
+                    f"(score at least {SIMILARITY_THRESHOLD}). If nothing matches, the app asks for a short explanation "
+                    "and searches again. "
                     + check
                     + "Part-text and spelling matches stay as a backup."
                 )
