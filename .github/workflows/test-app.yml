@@ -1,0 +1,29 @@
+name: Test app
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-app:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install app packages
+        run: python -m pip install streamlit openpyxl numpy
+
+      - name: Check that app files compile
+        run: python -m py_compile app.py build_html_app.py
+
+      - name: Run app tests and smoke tests
+        run: python -m unittest discover -s tests -v

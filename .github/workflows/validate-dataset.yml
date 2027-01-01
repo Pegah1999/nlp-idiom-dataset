@@ -23,7 +23,7 @@ jobs:
         run: python -m pip install openpyxl numpy
 
       - name: Check the dataset rules
-        run: python validate_dataset.py
+        run: python validate_dataset.py Dataset_v14.xlsx
 
       - name: Check the notebook code rules
         run: python validate_code.py
