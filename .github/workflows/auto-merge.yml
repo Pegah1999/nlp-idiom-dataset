@@ -10,6 +10,10 @@ permissions:
   pull-requests: write
   actions: read
 
+concurrency:
+  group: auto-merge-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+
 jobs:
   auto-merge:
     if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
@@ -23,20 +27,41 @@ jobs:
             const sha = run.head_sha;
             const owner = context.repo.owner;
             const repo = context.repo.repo;
+            const allowedHeads = [`${owner}/${repo}`, 'Pegah1999/nlp-idiom-dataset'];
+            const safeToAutoMerge = (filename) =>
+              !filename.startsWith('.github/') &&
+              !filename.startsWith('tests/') &&
+              !['validate_dataset.py', 'validate_code.py'].includes(filename);
 
             // Find the open pull request for this commit.
             const pulls = await github.rest.pulls.list({owner, repo, state: 'open', per_page: 100});
-            const pr = pulls.data.find(p => p.head.sha === sha && p.base.ref === 'main');
+            const pr = pulls.data.find(p => p.head.sha === sha);
             if (!pr) {
               core.info('No open pull request for ' + sha);
               return;
             }
-            if (pr.draft) {
-              core.info('Pull request #' + pr.number + ' is a draft. Skip.');
+            if (pr.draft || pr.merged) {
+              core.info('Pull request #' + pr.number + ' is a draft or already merged. Skip.');
               return;
             }
-            if (pr.user.login !== 'Pegah1999') {
-              core.info('Pull request #' + pr.number + ' is from ' + pr.user.login + ', not Pegah1999. Skip.');
+            if (pr.base.ref !== 'main' || pr.base.repo.full_name !== `${owner}/${repo}`) {
+              core.info('Pull request #' + pr.number + ' does not target main. Skip.');
+              return;
+            }
+            if (pr.user.login !== 'Pegah1999' || !allowedHeads.includes(pr.head.repo.full_name)) {
+              core.info('Pull request #' + pr.number + ' is not from Pegah. Skip.');
+              return;
+            }
+
+            // Do not auto-merge changes to the tests, validators or workflows.
+            const files = await github.rest.pulls.listFiles({owner, repo, pull_number: pr.number, per_page: 100});
+            if (files.data.length === 100) {
+              core.info('Pull request #' + pr.number + ' has too many changed files to check. Needs a human review.');
+              return;
+            }
+            const guarded = files.data.map(f => f.filename).filter(name => !safeToAutoMerge(name));
+            if (guarded.length) {
+              core.info('Pull request #' + pr.number + ' changes guarded files. Needs a human review: ' + guarded.join(', '));
               return;
             }
 
@@ -61,7 +86,7 @@ jobs:
               return;
             }
 
-            // All checks passed: merge.
+            // All checks passed and the files are safe: merge.
             const result = await github.rest.pulls.merge({
               owner,
               repo,
