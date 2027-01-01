@@ -1,79 +1,59 @@
 # Dataset quality check — Dataset_v14.xlsx
 
-- Sheet1 data rows: **639**
+- Sheet1 data rows: **625**
 - Blank cells in the 10 main columns: **0**
 - Sheets: Sheet1, Review, Possible_duplicates, New_idioms_index
 
 ## Exact duplicate values in one column
 
-- **English**: 18 repeated value(s)
+- **English**: 15 repeated value(s)
   - rows [21, 286]: To blow one's own trumpet
   - rows [23, 272]: To call a spade a spade
-  - rows [46, 573]: To shout from the rooftops
+  - rows [46, 561]: To shout from the rooftops
   - rows [53, 457]: A wolf in sheep's clothing
-  - rows [75, 584]: Set in stone
-  - rows [79, 587]: To walk on eggshells
   - rows [164, 325]: To go cap in hand
   - rows [267, 432]: A bitter pill to swallow
   - rows [268, 320]: To pull a fast one
-  - rows [289, 466, 583]: To drag someone's name through the mud
-  - rows [297, 620]: To break the ice
-  - rows [305, 593]: To let the cat out of the bag
-  - rows [395, 551]: To throw a wrench in the works
-  - rows [399, 564]: To put one's life on the line
-  - rows [400, 516]: To ask for trouble
-  - rows [415, 636]: Every cloud has a silver lining
-  - rows [483, 550]: All bark and no bite
-  - rows [503, 517]: To kill two birds with one stone
+  - rows [289, 466, 571]: To drag someone's name through the mud
+  - rows [297, 606]: To break the ice
+  - rows [305, 579]: To let the cat out of the bag
+  - rows [395, 541]: To throw a wrench in the works
+  - rows [399, 554]: To put one's life on the line
+  - rows [400, 514]: To ask for trouble
+  - rows [415, 622]: Every cloud has a silver lining
+  - rows [483, 540]: All bark and no bite
 - **Literal translation**: 2 repeated value(s)
   - rows [117, 359]: To turn the face away
   - rows [184, 188]: To break the heart
 - **English meaning**: 2 repeated value(s)
-  - rows [179, 513]: to become extremely angry
+  - rows [179, 511]: to become extremely angry
   - rows [219, 247]: to start something that will grow later
 - **Persian meaning**: 1 repeated value(s)
-  - rows [179, 513]: به شدت عصبانی شدن
+  - rows [179, 511]: به شدت عصبانی شدن
 
 ## Duplicate normalized English idioms
 
 - rows [21, 286]
 - rows [23, 272]
-- rows [46, 573]
+- rows [46, 561]
 - rows [53, 457]
-- rows [75, 584]
-- rows [79, 587]
 - rows [164, 325]
 - rows [267, 432]
 - rows [268, 320]
-- rows [289, 466, 583]
-- rows [297, 620]
-- rows [305, 593]
-- rows [395, 551]
-- rows [399, 564]
-- rows [400, 516]
-- rows [415, 636]
-- rows [483, 550]
-- rows [503, 517]
+- rows [289, 466, 571]
+- rows [297, 606]
+- rows [305, 579]
+- rows [395, 541]
+- rows [399, 554]
+- rows [400, 514]
+- rows [415, 622]
+- rows [483, 540]
 
-## Sheet `Possible_duplicates`: 14 row(s)
+## Sheet `Possible_duplicates`: 0 row(s)
 
 Possible duplicate pairs listed by the authors (row A / row B):
-- rows 12 and 500: जैसी करनी वैसी भरनी / Like produces like | As you do, so you pay  ||  जैसी करनी, वैसी भरनी / What goes around comes around
-- rows 27 and 524: घी के दिये जलाना / To celebrate with great joy  ||  घी के दीये जलाना / To celebrate with great fanfare
-- rows 35 and 535: ऊँगली पर नचाना / To twist someone round one's finger  ||  उँगली पर नचाना / To wrap someone around one's little finger
-- rows 45 and 540: जले पर नमक छिड़कना / To rub salt in the wound  ||  कटे पर नमक छिड़कना / To add insult to injury
-- rows 46 and 571: डंका बजाना / To proclaim far and wide  ||  डंका बजना / To have widespread fame
-- rows 48 and 529: दाल में कुछ काला है / There is something fishy here  ||  दाल में कुछ काला होना / Something smells fishy
-- rows 69 and 566: टका सा जवाब देना / To answer back sharply  ||  टके सा जवाब देना / To give a flat refusal
-- rows 75 and 584: पत्थर पर लकीर / A rule that will never change  ||  पत्थर की लकीर / Set in stone
-- rows 79 and 587: फूँक-फूँक कर पैर रखना / To tread with great care  ||  फूँक-फूँक कर कदम रखना / To walk on eggshells
-- rows 99 and 543: कुएँ का मेढक / To see only one's own small world  ||  कुएँ का मेंढक / A frog in a well
-- rows 101 and 504: अब पछताए होत क्या, जब चिड़ियाँ चुग गईं खेत / Too late to lock the stable door  ||  अब पछताए होत क्या जब चिड़िया चुग गई खेत / It's no use crying over spilled milk
-- rows 165 and 546: खून का प्यासा / Thirsty for blood  ||  ख़ून का प्यासा होना / Out for someone's blood
-- rows 477 and 522: बिना बुलाए आना / To come uninvited  ||  बिन बुलाए मेहमान / An uninvited guest
-- rows 503 and 517: एक तीर से दो शिकार करना / two birds with one stone  ||  एक पंथ दो काज / To kill two birds with one stone
 
-## Sheet `Review`: 41 row(s)
+## Sheet `Review`: 40 row(s)
 
 Open review notes listed by the authors (row, language, issue, suggested fix):
 - row 5 (Persian, concept_004): Not a recognised idiom -> suggested: کوه کندن
@@ -112,13 +92,12 @@ Open review notes listed by the authors (row, language, issue, suggested fix):
 - row 467 (Persian, concept_475): Means to give up writing -> suggested: شاهکار آفریدن
 - row 491 (English, concept_499): Hindi means to give someone a rough time -> suggested: To give someone a rough time
 - row 497 (English, concept_505): Hindi means to discard someone -> suggested: To cast someone aside
-- row 500 (Persian, concept_508): Typo: توف should be تف -> suggested: مثل تف سر بالا است
-- row 512 (English, concept_523): “I miss you” is not the meaning of the Hindi -> suggested: To wait until one’s eyes grow weary
-- row 512 (Persian, concept_523): Should express long waiting -> suggested: چشم به در خشک شدن
-- row 516 (Persian, concept_530): Not a recognised idiom -> suggested: با دم شیر بازی کردن
-- row 539 (Persian, concept_560): Garbled saying -> suggested: آب که از سر گذشت، چه یک وجب چه صد وجب
+- row 510 (English, concept_523): “I miss you” is not the meaning of the Hindi -> suggested: To wait until one’s eyes grow weary
+- row 510 (Persian, concept_523): Should express long waiting -> suggested: چشم به در خشک شدن
+- row 514 (Persian, concept_530): Not a recognised idiom -> suggested: با دم شیر بازی کردن
+- row 532 (Persian, concept_560): Garbled saying -> suggested: آب که از سر گذشت، چه یک وجب چه صد وجب
 
 ## Review fixes status
 
-- Review notes whose suggested text matches Sheet1: **0**
-- Review notes still open (suggested text not in Sheet1): **41**
+- Review notes whose suggested text matches Sheet1: **11**
+- Review notes still open (suggested text not in Sheet1): **29**
