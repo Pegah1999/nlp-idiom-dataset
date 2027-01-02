@@ -11,14 +11,24 @@ meaning search runs only in the Streamlit app.
 
 from __future__ import annotations
 
+import base64
+import hashlib
 import json
+import re
+import tempfile
 from pathlib import Path
 
 from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parent
-DATA_FILE = ROOT / "Dataset_v13.xlsx"
+DATA_FILE = ROOT / "Dataset_v14.xlsx"
 OUT_FILE = ROOT / "Idiom_Bridge_app.html"
+
+# Same model and prefixes as "e5-small (no fine-tuning)" in app.py.
+EMBED_MODEL = "intfloat/multilingual-e5-small"
+PASSAGE_PREFIX = "passage: "
+SIMILARITY_THRESHOLD = 0.7
+LANGS = ("hindi", "english", "persian")
 
 
 def load_rows(path: Path) -> list[dict]:
@@ -45,6 +55,63 @@ def load_rows(path: Path) -> list[dict]:
             }
         )
     return rows
+
+
+def build_entries(rows: list[dict]) -> list[dict]:
+    """One entry for each idiom, literal translation and figurative meaning."""
+    entries = []
+    for i, row in enumerate(rows):
+        for lang in LANGS:
+            cell = row[lang]
+            if not cell:
+                continue
+            for part in re.split(r"[|/]", cell):
+                part = part.strip()
+                if part:
+                    entries.append({"row_idx": i, "lang": lang.capitalize(), "kind": "idiom", "text": part})
+        if row["literal"]:
+            entries.append({"row_idx": i, "lang": "English", "kind": "literal", "text": row["literal"]})
+        for lang, key in (("Hindi", "hindi_meaning"), ("English", "english_meaning"), ("Persian", "persian_meaning")):
+            if row[key]:
+                entries.append({"row_idx": i, "lang": lang, "kind": "meaning", "text": row[key]})
+    return entries
+
+
+def build_semantic(rows: list[dict]) -> dict:
+    """Make vectors for every entry with the e5-small model, then pack them small.
+
+    The page needs only the query vector from the model in the browser. The
+    entry vectors are made here and stored in the HTML as int8 numbers.
+    """
+    import numpy as np
+
+    entries = build_entries(rows)
+    texts = [PASSAGE_PREFIX + e["text"] for e in entries]
+    digest = hashlib.sha256("\n".join(texts).encode("utf-8")).hexdigest()[:16]
+    cache = Path(tempfile.gettempdir()) / f"idiom_bridge_emb_{EMBED_MODEL.replace('/', '_')}_{digest}.npz"
+    if cache.exists():
+        vectors = np.load(cache)["vectors"]
+        print(f"Entry vectors loaded from cache: {len(entries)} entries")
+    else:
+        from sentence_transformers import SentenceTransformer
+
+        print(f"Encoding {len(entries)} entries with {EMBED_MODEL} ...")
+        model = SentenceTransformer(EMBED_MODEL)
+        vectors = model.encode(texts, batch_size=64, show_progress_bar=False, normalize_embeddings=True)
+        vectors = np.asarray(vectors, dtype=np.float32)
+        np.savez(cache, vectors=vectors)
+    scales = np.maximum(np.abs(vectors).max(axis=1) / 127.0, 1e-8).astype(np.float32)
+    quant = np.clip(np.round(vectors / scales[:, None]), -127, 127).astype(np.int8)
+    lang_names = ["Hindi", "English", "Persian"]
+    kind_names = ["idiom", "literal", "meaning"]
+    return {
+        "dim": int(vectors.shape[1]),
+        "scales": [round(float(x), 7) for x in scales],
+        "vecs": base64.b64encode(quant.tobytes()).decode("ascii"),
+        "entries": [
+            [e["row_idx"], lang_names.index(e["lang"]), kind_names.index(e["kind"])] for e in entries
+        ],
+    }
 
 
 TEMPLATE = r"""<!doctype html>
@@ -123,11 +190,8 @@ details.expander summary{cursor:pointer;font-weight:600;font-size:.95rem}
     <label class="field" for="model">Model for meaning search</label>
     <select id="model">
       <option>e5-small (no fine-tuning)</option>
-      <option>e5-small (fine-tuned)</option>
-      <option>e5-base (fine-tuned)</option>
-      <option>LaBSE (fine-tuned)</option>
     </select>
-    <div class="note">This is a static copy of the app. It has no Python, no meaning model and no Gemini, so the meaning search, the explanation step and the Gemini suggestion run only in the Streamlit app (<code>app.py</code>). The exact, close and spelling match below work here.</div>
+    <div class="note">This page runs the meaning search and the explanation step in your browser with the same e5-small model as the Streamlit app. The first search downloads the model (about 120 MB), then it stays in the browser cache. The fine-tuned models and Gemini run only in the Streamlit app (<code>app.py</code>).</div>
 
     <div class="row">
       <input type="text" id="query" placeholder="Type an idiom in Hindi, English or Persian script" autocomplete="off">
@@ -155,11 +219,15 @@ details.expander summary{cursor:pointer;font-weight:600;font-size:.95rem}
 <script>
 "use strict";
 const ROWS = __ROWS_JSON__;
+const SEM = __SEM_JSON__;
 const DATA_NAME = "__DATA_NAME__";
+const SIMILARITY_THRESHOLD = __THRESHOLD__;
+const SEM_LANGS = ["Hindi", "English", "Persian"];
+const SEM_KINDS = ["idiom", "literal", "meaning"];
 const LANGS = ["Hindi", "English", "Persian"];
 const FIELD = {Hindi: "hindi", English: "english", Persian: "persian"};
 const SENTIMENT_BADGE = {positive: "🟢 positive", negative: "🔴 negative", neutral: "⚪ neutral"};
-const MATCH_LABEL = {exact: "exact match", close: "close match", fuzzy: "closest match"};
+const MATCH_LABEL = {exact: "exact match", close: "close match", fuzzy: "closest match", meaning: "dataset match"};
 
 /* Arabic letters that look the same as Persian letters. */
 const CHAR_FIX = {"ي": "ی", "ك": "ک", "ة": "ه", "أ": "ا", "إ": "ا", "آ": "ا", "ؤ": "و", "ئ": "ی", "ى": "ی", "ۀ": "ه"};
@@ -291,13 +359,125 @@ function card(row, lang, kind, score) {
   </div>`;
 }
 
+/* --- Meaning search: e5-small model runs in the browser, all at once --- */
+const THRESHOLD = SIMILARITY_THRESHOLD;
+let semVecs = null;
+let extractorPromise = null;
+let modelReady = false;
+
+function decodeVecs() {
+  if (semVecs) return semVecs;
+  const bin = atob(SEM.vecs);
+  const u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  semVecs = new Int8Array(u8.buffer);
+  return semVecs;
+}
+
+async function queryVector(text) {
+  if (!extractorPromise) {
+    extractorPromise = (async () => {
+      const transformers = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.5");
+      return await transformers.pipeline("feature-extraction", "Xenova/multilingual-e5-small", {dtype: "q8"});
+    })();
+  }
+  try {
+    const extractor = await extractorPromise;
+    modelReady = true;
+    const out = await extractor("query: " + text, {pooling: "mean", normalize: true});
+    return Array.from(out.data);
+  } catch (err) {
+    extractorPromise = null;
+    throw err;
+  }
+}
+
+async function meaningLookup(text) {
+  const q = await queryVector(text);
+  const vecs = decodeVecs();
+  const dim = SEM.dim;
+  const candidates = [];
+  for (let e = 0; e < SEM.entries.length; e++) {
+    const base = e * dim;
+    let dot = 0;
+    for (let d = 0; d < dim; d++) dot += q[d] * vecs[base + d];
+    const score = dot * SEM.scales[e];
+    if (score >= THRESHOLD) candidates.push({idx: e, score});
+  }
+  candidates.sort((a, b) => b.score - a.score);
+  const hits = [];
+  const seen = new Set();
+  for (const c of candidates) {
+    const entry = SEM.entries[c.idx];
+    if (seen.has(entry[0])) continue;
+    seen.add(entry[0]);
+    hits.push({row_idx: entry[0], lang: SEM_LANGS[entry[1]], matched: SEM_KINDS[entry[2]], kind: "meaning", score: c.score});
+    if (hits.length === 5) break;
+  }
+  if (!hits.length) return {hits, row: null};
+  return {hits, row: ROWS[hits[0].row_idx], score: hits[0].score, lang: hits[0].lang};
+}
+
+/* --- Gemini suggestion: needs the user's own API key, kept in this browser --- */
+const GEMINI_MODEL = "gemini-flash-lite-latest";
+const GEMINI_KEY_STORE = "idiom_bridge_gemini_key";
+
+function parseJsonReply(text) {
+  if (!text) return null;
+  const start = text.indexOf("{");
+  const end = text.lastIndexOf("}");
+  if (start === -1 || end <= start) return null;
+  try {
+    const data = JSON.parse(text.slice(start, end + 1));
+    return data && typeof data === "object" && !Array.isArray(data) ? data : null;
+  } catch (err) {
+    return null;
+  }
+}
+
+async function geminiSuggestion(query, explanation, key) {
+  const userText = explanation ? `${query} (meaning: ${explanation})` : query;
+  const prompt = "You are a linguistic researcher on Hindi, English and Persian idioms. " +
+    `User's idiom: '${userText}'. It can be in Hindi, English, Persian or Roman letters. ` +
+    "Give the idiom with the same meaning in Hindi, English and Persian. " +
+    "If you do not know an idiom in one language, leave that field empty. Do not guess.\n" +
+    'Answer with JSON only: {"hindi": "...", "english": "...", "persian": "...", "meaning": "short English meaning"}';
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent`;
+  const res = await fetch(url, {
+    method: "POST",
+    headers: {"Content-Type": "application/json", "x-goog-api-key": key},
+    body: JSON.stringify({contents: [{parts: [{text: prompt}]}], generationConfig: {temperature: 0.0}}),
+  });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const data = await res.json();
+  const text = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
+  const reply = parseJsonReply(text);
+  if (!reply) return null;
+  const out = {};
+  for (const field of ["hindi", "english", "persian", "meaning"]) out[field] = String(reply[field] || "").trim();
+  if (!out.hindi && !out.english && !out.persian) return null;
+  return out;
+}
+
+function suggestionCard(s) {
+  return `<div class="card"><div class="match">Suggested by Gemini (${esc(GEMINI_MODEL)}) · not in the dataset · check before you trust it</div>
+    <div class="cols">${textBlock("Hindi", s.hindi, false, false)}${textBlock("English", s.english, false, false)}${textBlock("Persian", s.persian, true, false)}</div>
+    ${s.meaning ? `<div class="meta" style="margin-top:.5rem"><div><b>Meaning:</b> ${esc(s.meaning)}</div></div>` : ""}
+  </div>`;
+}
+
 /* --- Lookup tab --- */
 const queryInput = document.getElementById("query");
 const resultBox = document.getElementById("result");
 
-/* Explanation step: same screen as app.py, but the search with the model runs only there. */
+/* Lookup: exact text first, then meaning in the browser, then the explanation step. */
 let explainOpen = false;
 let explainText = "";
+let explainTimer = null;
+let queryTimer = null;
+let renderSeq = 0;
+let currentFirstRow = null;
+let currentTextHits = [];
 
 function explainWords(text) {
   const t = String(text || "").trim();
@@ -310,60 +490,165 @@ function updateExplainMsg() {
   const words = explainWords(explainText);
   if (words > 50) {
     box.innerHTML = `<div class="box err">The explanation is too long. Use 50 words or less.</div>`;
-  } else if (words > 0) {
-    box.innerHTML = `<div class="box info">In the Streamlit app the meaning model searches the dataset again with this explanation. Gemini answers only if the dataset still has no match. This static copy has no model, so the search does not run here.</div>`;
   } else {
     box.innerHTML = "";
   }
 }
 
-function renderLookup() {
-  const query = queryInput.value;
-  if (!query.trim()) {
-    resultBox.innerHTML = `<p class="caption">The search tries exact text first, then part of the text, then spelling similarity. Meaning search, the explanation step and Gemini run only in the Streamlit app.</p>`;
+function otherMatchesHtml(meaningHits, textHits) {
+  if (currentFirstRow === null) return "";
+  const seen = new Set([currentFirstRow]);
+  const others = [];
+  for (const hit of meaningHits) {
+    const row = ROWS[hit.row_idx];
+    if (seen.has(row.excel_row)) continue;
+    seen.add(row.excel_row);
+    others.push({row, lang: hit.lang, kind: "meaning", score: hit.score});
+  }
+  for (const hit of textHits) {
+    const row = ROWS[hit.row_idx];
+    if (seen.has(row.excel_row)) continue;
+    seen.add(row.excel_row);
+    others.push({row, lang: hit.lang, kind: hit.kind, score: null});
+  }
+  if (!others.length) return "";
+  return `<details class="expander"><summary>Other close matches (${others.length})</summary>` +
+    others.slice(0, 7).map(o => card(o.row, o.lang, o.kind, o.score)).join("") + `</details>`;
+}
+
+function restoreFocus() {
+  const active = document.activeElement;
+  const explain = document.getElementById("explain");
+  if (explain && active && active.id === "explain") {
+    explain.focus();
+    explain.setSelectionRange(explain.value.length, explain.value.length);
+  }
+}
+
+async function runExplanation(seq) {
+  const box = document.getElementById("explain-result");
+  if (!box) return;
+  const text = explainText.trim();
+  const words = explainWords(text);
+  if (!text || words > 50) { box.innerHTML = ""; return; }
+  box.innerHTML = `<div class="box info">Searching the dataset again with your explanation...</div>`;
+  let found;
+  try {
+    found = await meaningLookup(text);
+  } catch (err) {
+    if (seq === renderSeq) box.innerHTML = `<div class="box err">The meaning model could not load. Check your internet connection and try again.</div>`;
+    return;
+  }
+  if (seq !== renderSeq) return;
+  let html = "";
+  if (found.row) {
+    if (currentFirstRow === null) {
+      currentFirstRow = found.row.excel_row;
+      html += `<div class="box info">No exact match. Showing the closest match from the dataset by cosine similarity for your explanation.</div>`;
+      html += card(found.row, found.lang, "meaning", found.score);
+    } else if (found.row.excel_row !== currentFirstRow) {
+      html += `<div class="box info">Found another dataset match with your explanation:</div>`;
+      html += card(found.row, found.lang, "meaning", found.score);
+    } else {
+      html += `<div class="box info">With your explanation, the model found the same match as above.</div>`;
+    }
+  } else if (currentFirstRow === null) {
+    html += `<div class="box warn">No dataset match for your explanation at cosine similarity ${THRESHOLD} or more.</div>`;
+    if (currentTextHits.length) {
+      const first = currentTextHits[0];
+      currentFirstRow = ROWS[first.row_idx].excel_row;
+      html += `<div class="box info">No meaning match. Showing the closest matches by text.</div>`;
+      html += card(ROWS[first.row_idx], first.lang, first.kind, null);
+    } else {
+      html += `<div class="box warn">No idiom found. Check the spelling, or try another language. Use Hindi, English or Persian script, not Roman letters. Gemini suggestions run only in the Streamlit app.</div>`;
+    }
+  } else {
+    html += `<div class="box warn">No other dataset match for your explanation at cosine similarity ${THRESHOLD} or more. The match above is still the closest.</div>`;
+  }
+  box.innerHTML = html;
+  restoreFocus();
+}
+
+async function renderLookup() {
+  const seq = ++renderSeq;
+  const query = queryInput.value.trim();
+  currentFirstRow = null;
+  currentTextHits = [];
+  if (!query) {
+    resultBox.innerHTML = `<p class="caption">The search tries exact text first, then finds the closest meaning in the dataset by cosine similarity (score at least ${THRESHOLD}). If nothing matches, the app asks for a short explanation and searches again. Part-text and spelling matches stay as a backup.</p>`;
     return;
   }
   const textHits = search(query);
   const exactHits = textHits.filter(h => h.kind === "exact");
+  let meaningHits = [];
   let html = "";
-  let firstRow = null;
   let askExplain = false;
+  let semError = "";
+
   if (exactHits.length) {
     const first = exactHits[0];
-    firstRow = ROWS[first.row_idx].excel_row;
+    currentFirstRow = ROWS[first.row_idx].excel_row;
     html += card(ROWS[first.row_idx], first.lang, "exact", null);
-  } else if (textHits.length) {
-    const first = textHits[0];
-    firstRow = ROWS[first.row_idx].excel_row;
-    html += `<div class="box info">No exact match. Showing the closest matches.</div>`;
-    html += card(ROWS[first.row_idx], first.lang, first.kind, null);
-    html += `<button type="button" class="btn" id="explain-btn">Wrong answer? Add an explanation</button>`;
-    askExplain = explainOpen;
   } else {
-    html += `<div class="box info">No dataset match found here. In the Streamlit app the meaning model searches next.</div>`;
-    askExplain = true;
+    currentTextHits = textHits;
+    resultBox.innerHTML = `<div class="box info">Searching the dataset by meaning...${modelReady ? "" : " The first search downloads the model (about 120 MB)."}</div>`;
+    let found = null;
+    try {
+      found = await meaningLookup(query);
+    } catch (err) {
+      semError = String((err && err.message) || err);
+    }
+    if (seq !== renderSeq) return;
+    if (semError) {
+      html += `<div class="box err">The meaning model could not load. Check your internet connection and try again.</div>`;
+      if (textHits.length) {
+        const first = textHits[0];
+        currentFirstRow = ROWS[first.row_idx].excel_row;
+        html += `<div class="box info">Showing the closest matches by text.</div>`;
+        html += card(ROWS[first.row_idx], first.lang, first.kind, null);
+      }
+    } else {
+      meaningHits = found.hits;
+      if (found.row) {
+        currentFirstRow = found.row.excel_row;
+        html += `<div class="box info">No exact match. Showing the closest match from the dataset by cosine similarity (e5-small, in your browser).</div>`;
+        html += card(found.row, found.lang, "meaning", found.score);
+        html += `<button type="button" class="btn" id="explain-btn">Wrong answer? Add an explanation</button>`;
+        askExplain = explainOpen;
+      } else {
+        if (!explainText.trim()) {
+          html += `<div class="box info">No dataset match at cosine similarity ${THRESHOLD} or more. Add a short explanation of the idiom (50 words or less). The model will search the dataset again with it.</div>`;
+        }
+        askExplain = true;
+      }
+    }
   }
+
   if (askExplain) {
     html += `<label class="field" for="explain" style="margin-top:.75rem">Explain the idiom (50 words or less)</label>`
       + `<input type="text" id="explain" placeholder="Write the meaning of the idiom in one short sentence" autocomplete="off" value="${esc(explainText)}">`
-      + `<div id="explain-msg"></div>`;
+      + `<div id="explain-msg"></div><div id="explain-result"></div>`;
   }
-  if (firstRow !== null) {
-    const seen = new Set([firstRow]);
-    const others = [];
-    for (const hit of textHits) {
-      const row = ROWS[hit.row_idx];
-      if (seen.has(row.excel_row)) continue;
-      seen.add(row.excel_row);
-      others.push({row, lang: hit.lang, kind: hit.kind});
-    }
-    if (others.length) {
-      html += `<details class="expander"><summary>Other close matches (${others.length})</summary>` +
-        others.slice(0, 7).map(o => card(o.row, o.lang, o.kind, null)).join("") + `</details>`;
-    }
+  html += otherMatchesHtml(meaningHits, textHits);
+  if (!exactHits.length && !semError) {
+    const used = explainText.trim() ? " and your explanation" : "";
+    html += `<details class="expander" id="gemini-box" style="margin-top:.75rem"><summary>Gemini suggestion (not in the dataset)</summary>`
+      + `<p class="caption">If the dataset match is wrong or missing, Gemini can suggest idioms in the three languages. It reads your idiom${used}. It needs your own free Gemini API key; the key stays in this browser.</p>`
+      + `<label class="field" for="gemini-key">Gemini API key</label>`
+      + `<input type="password" id="gemini-key" placeholder="Paste your Gemini API key" autocomplete="off">`
+      + `<div class="actions" style="margin-top:.5rem"><button type="button" class="btn primary" id="gemini-btn">Ask Gemini for idioms with this meaning</button></div>`
+      + `<div id="gemini-result"></div></details>`;
   }
   resultBox.innerHTML = html;
+  const keyInput = document.getElementById("gemini-key");
+  if (keyInput) {
+    try { keyInput.value = localStorage.getItem(GEMINI_KEY_STORE) || ""; } catch (err) {}
+  }
   updateExplainMsg();
+  const words = explainWords(explainText);
+  if (askExplain && explainText.trim() && words <= 50) {
+    await runExplanation(seq);
+  }
 }
 
 function randomIdiom() {
@@ -374,31 +659,77 @@ function randomIdiom() {
   return variants.length ? variants[0] : "";
 }
 
-resultBox.addEventListener("click", event => {
+resultBox.addEventListener("click", async event => {
   if (event.target.id === "explain-btn") {
     explainOpen = true;
     renderLookup();
-    const input = document.getElementById("explain");
-    if (input) input.focus();
+    setTimeout(() => {
+      const input = document.getElementById("explain");
+      if (input) input.focus();
+    }, 0);
+  } else if (event.target.id === "gemini-btn") {
+    const keyInput = document.getElementById("gemini-key");
+    let key = (keyInput ? keyInput.value : "").trim();
+    if (!key) {
+      try { key = (localStorage.getItem(GEMINI_KEY_STORE) || "").trim(); } catch (err) {}
+    }
+    const box = document.getElementById("gemini-result");
+    if (!key) {
+      box.innerHTML = `<div class="box err">Paste your Gemini API key first. You can get a free key from Google AI Studio (aistudio.google.com).</div>`;
+      return;
+    }
+    try { localStorage.setItem(GEMINI_KEY_STORE, key); } catch (err) {}
+    const query = queryInput.value.trim();
+    const explanation = explainText.trim();
+    box.innerHTML = `<div class="box info">Asking Gemini for idioms with this meaning...</div>`;
+    try {
+      const suggestion = await geminiSuggestion(query, explanation, key);
+      if (suggestion) {
+        box.innerHTML = `<div class="box info">Gemini answered. These idioms are not checked by the dataset.</div>` + suggestionCard(suggestion);
+      } else {
+        box.innerHTML = `<div class="box warn">Gemini gave no idiom for this meaning.</div>`;
+      }
+    } catch (err) {
+      const msg = String((err && err.message) || err);
+      box.innerHTML = `<div class="box err">Gemini request failed (${esc(msg)}). Check the key and your internet connection, or try again later.</div>`;
+    }
   }
 });
 
 resultBox.addEventListener("input", event => {
+  if (event.target.id === "gemini-key") {
+    try { localStorage.setItem(GEMINI_KEY_STORE, event.target.value.trim()); } catch (err) {}
+    return;
+  }
   if (event.target.id === "explain") {
     explainText = event.target.value;
     updateExplainMsg();
+    clearTimeout(explainTimer);
+    const words = explainWords(explainText);
+    const box = document.getElementById("explain-result");
+    if (!explainText.trim() || words > 50) {
+      if (box) box.innerHTML = "";
+      return;
+    }
+    const seq = renderSeq;
+    explainTimer = setTimeout(() => runExplanation(seq), 600);
   }
 });
 
 queryInput.addEventListener("input", () => {
   explainOpen = false;
   explainText = "";
-  renderLookup();
+  clearTimeout(explainTimer);
+  clearTimeout(queryTimer);
+  renderSeq++;
+  queryTimer = setTimeout(renderLookup, 350);
 });
 document.getElementById("random").addEventListener("click", () => {
   queryInput.value = randomIdiom();
   explainOpen = false;
   explainText = "";
+  clearTimeout(explainTimer);
+  clearTimeout(queryTimer);
   renderLookup();
 });
 
@@ -567,9 +898,16 @@ renderLookup();
 def main() -> int:
     rows = load_rows(DATA_FILE)
     data_json = json.dumps(rows, ensure_ascii=False).replace("</", "<\\/")
-    html = TEMPLATE.replace("__ROWS_JSON__", data_json).replace("__DATA_NAME__", DATA_FILE.name)
+    semantic = build_semantic(rows)
+    sem_json = json.dumps(semantic, ensure_ascii=False, separators=(",", ":"))
+    html = (
+        TEMPLATE.replace("__ROWS_JSON__", data_json)
+        .replace("__SEM_JSON__", sem_json)
+        .replace("__THRESHOLD__", str(SIMILARITY_THRESHOLD))
+        .replace("__DATA_NAME__", DATA_FILE.name)
+    )
     OUT_FILE.write_text(html, encoding="utf-8")
-    print(f"Rows: {len(rows)}")
+    print(f"Rows: {len(rows)}, meaning entries: {len(semantic['entries'])}")
     print(f"Wrote {OUT_FILE.name} ({OUT_FILE.stat().st_size / 1024:.0f} KB)")
     return 0
 

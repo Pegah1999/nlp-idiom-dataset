@@ -753,6 +753,30 @@ def main() -> None:
                     with st.expander(f"Other close matches ({len(others)})"):
                         for row, lang, kind, score in others[:7]:
                             show_card(row, lang, kind, score)
+
+            if llm:
+                used_explain = str(st.session_state.get("explain_text", "")).strip()
+                if len(used_explain.split()) > 50:
+                    used_explain = ""
+                st.caption(
+                    "If the dataset match is wrong or missing, Gemini can suggest idioms in the three languages."
+                )
+                if st.button("Ask Gemini for idioms with this meaning", key="gemini_btn"):
+                    prompt_text = f"{query_clean} (meaning: {used_explain})" if used_explain else query_clean
+                    with st.spinner("Asking Gemini for idioms with this meaning..."):
+                        gemini_reply = llm_suggest(prompt_text, llm)
+                    st.session_state["gemini_result"] = {
+                        "query": query_clean,
+                        "suggestion": gemini_reply,
+                        "label": llm_label(llm),
+                    }
+                saved = st.session_state.get("gemini_result")
+                if saved and saved["query"] == query_clean:
+                    if saved["suggestion"]:
+                        st.info("Gemini answered. These idioms are not checked by the dataset.")
+                        show_suggestion(saved["suggestion"], saved["label"])
+                    else:
+                        st.warning("Gemini gave no suggestion. Check the spelling or try another language.")
         else:
             if semantic:
                 if llm:
