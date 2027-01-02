@@ -7,6 +7,7 @@ Run:
 from __future__ import annotations
 
 import difflib
+import hashlib
 import html
 import json
 import os
@@ -22,6 +23,7 @@ import streamlit as st
 HERE = Path(__file__).resolve().parent
 DATA_FILE = HERE / "Dataset_v14.xlsx"
 FINETUNED_DIR = Path("/content/drive/MyDrive/idiom_finetune")
+CACHE_DIR = HERE / ".cache" / "embeddings"
 
 # The three models of the project. "passage_prefix" is added to each stored
 # idiom, "query_prefix" is added to the idiom the user types. Both prefixes
@@ -234,11 +236,27 @@ def model_source(model_key: str) -> str | None:
     return None
 
 
+def embeddings_cache_path(model_key: str, path: str, mtime: float, source: str, entries: list[dict]) -> Path:
+    """Return a cache file name for these model files and these entry texts."""
+    digest = hashlib.sha256()
+    for part in (model_key, path, str(mtime), source):
+        digest.update(part.encode("utf-8"))
+        digest.update(b"\0")
+    weights = Path(source) / "model.safetensors"
+    if weights.exists():
+        digest.update(str(weights.stat().st_mtime).encode("utf-8"))
+    for entry in entries:
+        digest.update(entry["text"].encode("utf-8"))
+        digest.update(b"\0")
+    return CACHE_DIR / f"{digest.hexdigest()[:20]}.npy"
+
+
 @st.cache_resource(show_spinner=False, max_entries=1)
 def load_semantic_index(path: str, mtime: float, model_key: str) -> dict | None:
     """Load the chosen model and make a vector for each entry once."""
     try:
         import numpy as np
+        import torch
         from sentence_transformers import SentenceTransformer
     except Exception:
         return None
@@ -248,19 +266,44 @@ def load_semantic_index(path: str, mtime: float, model_key: str) -> dict | None:
     spec = MODELS[model_key]
     rows = load_rows(path, mtime)
     entries = build_search_entries(rows)
-    model = SentenceTransformer(source)
-    embeddings = model.encode(
-        [spec["passage_prefix"] + e["text"] for e in entries],
-        batch_size=64,
-        show_progress_bar=False,
-        normalize_embeddings=True,
-    )
+    # LaBSE is large. On a Mac it is much faster on CPU than on MPS, and it
+    # uses less memory. Use all CPU cores to cut the one-time vector build.
+    use_cpu = model_key.startswith("LaBSE")
+    if use_cpu:
+        torch.set_num_threads(max(1, os.cpu_count() or 4))
+        model = SentenceTransformer(source, device="cpu")
+    else:
+        model = SentenceTransformer(source)
+    cache_file = embeddings_cache_path(model_key, path, mtime, source, entries)
+    cached = None
+    if cache_file.exists():
+        try:
+            cached = np.load(cache_file)
+            if cached.shape[0] != len(entries):
+                cached = None
+        except Exception:
+            cached = None
+    if cached is None:
+        embeddings = model.encode(
+            [spec["passage_prefix"] + e["text"] for e in entries],
+            batch_size=64,
+            show_progress_bar=False,
+            normalize_embeddings=True,
+        )
+        cached = np.asarray(embeddings)
+        try:
+            CACHE_DIR.mkdir(parents=True, exist_ok=True)
+            temp_file = cache_file.with_suffix(".tmp.npy")
+            np.save(temp_file, cached)
+            os.replace(temp_file, cache_file)
+        except Exception:
+            pass
     return {
         "model": model,
         "model_key": model_key,
         "query_prefix": spec["query_prefix"],
         "entries": entries,
-        "embeddings": np.asarray(embeddings),
+        "embeddings": cached,
     }
 
 
