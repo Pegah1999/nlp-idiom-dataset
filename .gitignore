@@ -2,5 +2,6 @@
 .freebuff/
 __pycache__/
 .env
+.cache/
 models/
 .venv/
