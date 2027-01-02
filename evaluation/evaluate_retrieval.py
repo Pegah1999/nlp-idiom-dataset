@@ -208,11 +208,11 @@ def eval_model(concepts: dict, test_ids: list[str], model_key: str, source: str,
 
 MODEL_SPECS = {
     "e5-small-base": ("intfloat/multilingual-e5-small", "query: "),
-    "e5-small-finetuned": (str(ROOT / "models" / "multilingual-e5-small-finetuned"), "query: "),
+    "e5-small-finetuned": (str(ROOT / "models results" / "multilingual-e5-small-finetuned"), "query: "),
     "e5-base-base": ("intfloat/multilingual-e5-base", "query: "),
-    "e5-base-finetuned": (str(ROOT / "models" / "multilingual-e5-base-finetuned"), "query: "),
+    "e5-base-finetuned": (str(ROOT / "models results" / "multilingual-e5-base-finetuned"), "query: "),
     "LaBSE-base": ("sentence-transformers/LaBSE", ""),
-    "LaBSE-finetuned": (str(ROOT / "models" / "LaBSE-finetuned"), ""),
+    "LaBSE-finetuned": (str(ROOT / "models results" / "LaBSE-finetuned"), ""),
 }
 
 
