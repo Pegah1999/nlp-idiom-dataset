@@ -8,7 +8,7 @@ CUDA on a GPU, or CPU).
 Run from the project folder:
     python3 train_finetune.py Dataset_v12.xlsx
 
-The model is saved to models/multilingual-e5-base-finetuned, where app.py
+The model is saved to "models results/multilingual-e5-base-finetuned", where app.py
 looks for the "e5-base (fine-tuned)" option.
 """
 
@@ -117,7 +117,7 @@ def main() -> None:
     xlsx = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "Dataset_v12.xlsx"
     if not xlsx.is_absolute():
         xlsx = ROOT / xlsx
-    out_dir = ROOT / "models" / SHORT_NAME
+    out_dir = ROOT / "models results" / SHORT_NAME
 
     concepts = load_concepts(xlsx)
     rng = random.Random(42)

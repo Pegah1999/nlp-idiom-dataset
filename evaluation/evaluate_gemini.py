@@ -183,7 +183,7 @@ def eval_detection(rows: list[dict], by_cid: dict[str, dict], cfg: dict, cache: 
         sample["ordinary"] += [x for x in test["ordinary"] if x["lang"] == lang][:5]
         sample["missing_idioms"] += [x for x in test["missing_idioms"] if x["lang"] == lang][:5]
 
-    model = SentenceTransformer(str(ROOT / "models" / "LaBSE-finetuned"))
+    model = SentenceTransformer(str(ROOT / "models results" / "LaBSE-finetuned"))
     if hasattr(model, "max_seq_length"):
         model.max_seq_length = 64
     entries = app.build_search_entries(rows)

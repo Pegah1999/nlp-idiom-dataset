@@ -42,7 +42,7 @@ MODELS = {
         "query_prefix": "query: ",
         "passage_prefix": "query: ",
         "folders": (
-            HERE / "models" / "multilingual-e5-small-finetuned",
+            HERE / "models results" / "multilingual-e5-small-finetuned",
             FINETUNED_DIR / "multilingual-e5-small-finetuned",
         ),
     },
@@ -51,7 +51,7 @@ MODELS = {
         "query_prefix": "query: ",
         "passage_prefix": "query: ",
         "folders": (
-            HERE / "models" / "multilingual-e5-base-finetuned",
+            HERE / "models results" / "multilingual-e5-base-finetuned",
             FINETUNED_DIR / "multilingual-e5-base-finetuned",
         ),
     },
@@ -60,7 +60,7 @@ MODELS = {
         "query_prefix": "",
         "passage_prefix": "",
         "folders": (
-            HERE / "models" / "LaBSE-finetuned",
+            HERE / "models results" / "LaBSE-finetuned",
             FINETUNED_DIR / "LaBSE-finetuned",
         ),
     },
@@ -239,7 +239,7 @@ def model_source(model_key: str) -> str | None:
 def embeddings_cache_path(model_key: str, path: str, mtime: float, source: str, entries: list[dict]) -> Path:
     """Return a cache file name for these model files and these entry texts."""
     digest = hashlib.sha256()
-    for part in (model_key, path, str(mtime), source):
+    for part in (model_key, path, str(mtime)):
         digest.update(part.encode("utf-8"))
         digest.update(b"\0")
     weights = Path(source) / "model.safetensors"
